@@ -48,27 +48,25 @@ The `debug` (or simply `-d`) option causes the user space file system daemon to 
 
 ### default_permissions and defer_permissions
 
-As with extended attributes, macFUSE provides a flexible and adaptive mechanism for dealing with permission checks. By default, macFUSE will involve the user space file system in permission checks by sending it access messages (see `access(2)`). If the file system doesn't implement the access function, macFUSE will perform permission checks _entirely_ itself based on the attributes of file system objects. The `default_permissions` option also enables this behavior, wherein the kernel will attempt to do the "right thing" based on what it can "see" (the permission bits as reported by the file system). The file system may not always do the right thing itself though--for example, if the file system retrieves file information from another computer and reports user/group IDs _as is_, the kernel will not see any alien IDs as belonging to the user that mounted the volume. (This can happen if user ID translation is not enabled or sometimes doesn't work with sshfs.) The `defer_permissions` (formerly `defer_auth`) option is useful in such cases. It causes macFUSE to assume that all accesses are allowed--it will forward all operations to the file system, and it is up to somebody else to eventually allow or deny the operations. In the case of sshfs, it would be the SFTP server eventually making the decision about what to allow or disallow.
+As with extended attributes, macFUSE provides a flexible and adaptive mechanism for dealing with permission checks. By default, macFUSE will involve the user space file system in permission checks by sending it access messages (see `access(2)`). If the file system doesn't implement the access function, macFUSE will perform permission checks _entirely_ itself based on the attributes of file system objects. The `default_permissions` option also enables this behavior, wherein the kernel will attempt to do the "right thing" based on what it can "see" (the permission bits as reported by the file system). The file system may not always do the right thing itself though--for example, if the file system retrieves file information from another computer and reports user/group IDs _as is_, the kernel will not see any alien IDs as belonging to the user that mounted the volume. (This can happen if user ID translation is not enabled or sometimes doesn't work with sshfs.) The `defer_permissions` option is useful in such cases. It causes macFUSE to assume that all accesses are allowed, it will forward all operations to the file system, and it is up to somebody else to eventually allow or deny the operations. In the case of sshfs, it would be the SFTP server eventually making the decision about what to allow or disallow.
 
 ### direct_io
 
-Some file systems may not know the sizes of files that they provide. This could be because a file's content is being streamed so it's difficult or impossible to know the "size" of the file. The content could be dynamically changing so it may not make sense to advertise a size at `getattr` time only to find that the size has changed at read or write time. procfs is a good example of a macFUSE file system with such needs. What these file systems would like is to be able to allow reads and writes without the file size mattering. This isn't normally possible in the normal I/O paths in the kernel. In particular, short reads from a user space file system will be zero filled by macFUSE. The `direct_io` option causes macFUSE to use an alternative "direct" I/O path between the kernel and the user space file system. This path makes the file size irrelevant--a read will go on until the file system keeps returning data. There is also no automatic zero filling. In particular, as an implementation side effect, the I/O path bypasses the unified buffer cache altogether.
-
-`direct_io` is a rather abnormal mode of operation from Mac OS X's standpoint. Unless your file system requires this mode, I wouldn't recommend using this option.
+Some file systems may not know the sizes of files that they provide. This could be because a file's content is being streamed so it's difficult or impossible to know the "size" of the file. The content could be dynamically changing so it may not make sense to advertise a size at `getattr` time only to find that the size has changed at read or write time. What these file systems would like is to be able to allow reads and writes without the file size mattering. This is not possible in the normal I/O paths in the kernel. The `direct_io` option causes macFUSE to use an alternative "direct" I/O path between the kernel and the user space file system. This path makes the file size irrelevant and reads will go on until the file system stops returning data. In particular, as an implementation side effect, the I/O path bypasses the unified buffer cache altogether. As a result `mmap(2)` is not available. This in turn will cause compatibility issues with many high-level applications. `direct_io` is a nonstandard mode of operation. Unless your file system requires this mode, don't use this option.
 
 ### extended_security
 
-macFUSE supports macOS access control lists (ACLs). The `extended_security` option will enable it for a file system. To properly support ACLs, a user space file system must correctly handle the `com.apple.system.Security` extended attribute. It _is_ possible to get by with storing ACLs in Apple Double (`._`) files, although that wouldn't be a very secure implementation of ACLs because such files can be manipulated directly. Still, it would work for experimental purposes.
+macFUSE supports access control lists (ACLs). The `extended_security` option enables the feature for a file system. To properly support ACLs, a user space file system must correctly handle the `com.apple.system.Security` extended attribute. It _is_ possible to get by with storing ACLs in Apple Double (`._`) files, although that wouldn't be a very secure implementation of ACLs because such files can be manipulated directly. Still, it would work for experimental purposes.
 
 ### -f
 
-The `-f` option causes a user space file system to run in foregrounded mode.
+The `-f` option causes a user space file system to run in foreground mode.
 
 ### fsid
 
 `fsid=N`, where N is a 24-bit integer (0 and 0xFFFFFF not valid).
 
-Normally, macFUSE will use a newly generated file system ID for every mount. This is fine except in a case where you _do_ want the volume, when mounted again, to have a persistent file system ID (think aliases, for example). Since macFUSE volumes do not have "real" devices backing them, this isn't possible without extra help. The `fsid` option is that extra help: you use it to specify a 24-bit number that will be used to generate the file system ID.
+By default, macFUSE will use a newly generated file system ID for every mount. This is fine except in a case where you _do_ want the volume, when mounted again, to have a persistent file system ID (think aliases, for example). Since macFUSE volumes do not have "real" devices backing them, this isn't possible without extra help. The `fsid` option is that extra help: you use it to specify a 24-bit number that will be used to generate the file system ID.
 
 ### fsname
 
@@ -83,25 +81,28 @@ sshfs#singh@127.0.0.1:/tmp/dir on /private/tmp/ssh (macfuse, nodev, nosuid, sync
 ...
 ```
 
-Note that a file system daemon can choose to specify its own `fsname` and can override (by strategically inserting its argument) a user-provided `fsname`.
+Note: 
+
+* The file system daemon can choose to specify its own `fsname` and can override a user-provided `fsname`.
+* If you implement support for renaming disk-backed file systems, `fsname` needs to specify the backing device, otherwise the volume can not be unmounted programmatically. 
 
 ### fssubtype
 
 `fssubtype=N`, where `N` is an integer.
 
-You can use this option to specify the file system subtype identifier for macFUSE volume being mounted. The Finder uses this subtype to retrieve the string description (if any) for the file system. The description is what you see next to the Format: label in window that you get when you perform a "Get Info" Finder operation on the volume. This only works for subtype-string pairs that are already present in the macFUSE file system bundle (`fusefs.fs`) that's installed as part of macFUSE. You can add your own additional mappings to the bundle, or send me an email if you think your file system is useful enough to have an "official" entry.
+You can use this option to specify the file system subtype identifier for macFUSE volume being mounted. The Finder uses this subtype to retrieve the string description (if any) for the file system. The description is what you see next to the Format: label in window that you get when you perform a "Get Info" Finder operation on the volume. This only works for subtype-string pairs that are already present in the macFUSE file system bundle (`macfuse.fs`) that's installed as part of macFUSE.
 
 ### fstypename
 
 `fstypename=NAME`, where `NAME` is a string.
 
-You can use this option to specify the file system's _type__ name. `NAME` can be at most 7 character (and if specified, must be at least one character). This would cause the in-kernel file system type to be `fusefs_NAME`. That is, the `fusefs_` prefix will be implied and automatically added by the kernel. Thereafter, a user space file system that uses this option must name its on-disk file system bundle `fusefs_NAME.fs`. The Finder and other programs/libraries that look into file system bundles will now look inside this bundle (instead of the usual `fusefs.fs`) for things such as subtypes and description strings. The `fssubtype=N` option will continue to exist and work. A file system that does not need or use `fssubtypename=NAME` will work as in the past. Please note that this option is doing something the side effects of which cannot be entirely predicted because arbitrary programs can depend on the _true_ file system type--therefore, the use of this option is subject to a general "this might break things you don't know about" warning.
+You can use this option to specify the file system's _type_ name. `NAME` can be at most 6 character (and if specified, must be at least one character). This would cause the in-kernel file system type to be `macfuse_NAME`. That is, the `macfuse_` prefix will be implied and automatically added by the kernel. Thereafter, a user space file system that uses this option must name its on-disk file system bundle `macfuse_NAME.fs`. The Finder and other programs/libraries that look into file system bundles will now look inside this bundle (instead of the usual `macfuse.fs`) for things such as subtypes and description strings. The `fssubtype=N` option will continue to exist and work. A file system that does not need or use `fssubtypename=NAME` will work as in the past. Please note that this option is doing something the side effects of which cannot be entirely predicted because arbitrary programs can depend on the _true_ file system type--therefore, the use of this option is subject to a general "this might break things you don't know about" warning.
 
 ### iosize
 
 `iosize=N`, where `N` is the I/O size in bytes.
 
-You can use this option to specify the I/O size macFUSE should use while accessing the hypothetical storage device corresponding to a macFUSE volume. The minimum possible I/O size is 512 bytes, whereas the largest is 32MB. The size must also be a power of 2.
+You can use this option to specify the I/O size macFUSE should use while accessing the hypothetical storage device corresponding to a macFUSE volume. The minimum possible I/O size is 512 bytes, whereas the largest is 32 MiB. The size must also be a power of 2.
 
 ### jail_symlinks
 
