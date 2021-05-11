@@ -160,6 +160,10 @@ The `rdonly` (or simply, `-r`) option can be used to mount a macFUSE file system
 
 By default, the macFUSE user space library runs a file system in multithreaded mode. You can use the `-s` option to make a user space file system run in single-threaded mode.
 
+### slow_statfs
+
+By default `statfs()` is assumed to be fast enough so that the returned information (e.g. free/used space on a volume) does not need to be cached by macOS. This option is intended for file systems that must always read from disk or always perform network transactions when receiving a `statfs()` call. Using the `slow_statfs` option will result in fewer `statfs()` calls. However, Finder and other system components might present stale information. In most cases, using this option is not recommended. 
+
 ### volicon
 
 `volicon=PATH`, where `PATH` is a path to an icon (.icns) file.
