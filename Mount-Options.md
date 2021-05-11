@@ -110,17 +110,17 @@ This option can be used to "jail" symbolic links within the macFUSE volume itsel
 
 ### local
 
-This option marks the volume being mounted as "local". By default, macFUSE volumes are marked as "nonlocal", which technically isn't necessarily the same as a "server" or "network" volume, but is treated as such by the Finder in some cases. For example, the Finder may not show "connected servers" on the Desktop or in the sidebar in some cases. If you use this option, you can get around this "limitation". However, wait! Don't be too tempted and think local is a magic pill that will solve all your problems. In fact, it may mess things up more than you realize. The operating system can be more aggressive in dealing with "local" volumes (a `.Trashes`. directory will be created, for one). You could run into mysterious problems with Disk Arbitration and other system components. I don't know (and possibly can't know--Mac OS X isn't all open source!) the side effects of using this option. Therefore, treat this as experimental and use with caution. Moreover, please do not file bug reports that involve this option--reproduce your issue without this option and then file a bug report.
+This option marks the volume as local. By default, macFUSE volumes are marked as "non-local", which technically isn't necessarily the same as a "server" or "network" volume, but is treated as such by the Finder in many cases. If you use this option, you can get around this "limitation". However, macOS will be more aggressive in dealing with "local" volumes, e.g. a `.Trashes`. directory will be created. You might run into mysterious problems with Disk Arbitration and other system components. The effects of this option are largely unknown. Therefore, treat this option as experimental and use it with caution.
 
 ### modules
 
-`modules=M1[:M2...]`, where `Mi` is the name of a module to pushed onto the file system stack.
+`modules=M1[:M2...]`, where `Mi` is the name of a module to be pushed onto the file system stack.
 
-The macFUSE user space library supports _stackable_ modules--entire file systems or file system shims that can be stacked atop other file systems or shims. For example, filename character set conversion can be handled through such a module. Custom volume icon support in macFUSE is handled through the volicon module. In fact, the `volicon=PATH` option is a shortcut for `modules=volicon,iconpath=PATH` option combination. Note that each module can have one or more of its own arguments (`volicon` has one option: `iconpath`).
+The macFUSE user space library supports stackable modules. Modules are entire file systems or file system shims that can be stacked atop other file systems or shims. For example, filename character set conversion can be handled through such a module. Custom volume icon support in macFUSE is handled through the `volicon` module. In fact, the `volicon=PATH` option is a shortcut for `modules=volicon,iconpath=PATH` option combination. Note that each module can have one or more of its own arguments (`volicon` has one option: `iconpath`).
 
 ### negative_vncache
 
-This option enables negative vnode name caching in the kernel. That is, when a file system object name does not exist, macFUSE will remember this upon the first lookup of that name. Thereafter, macFUSE will not call the user space file system upon subsequent lookups for that name--until an object of that name does get created. The negative cache is LRU managed by the kernel. This is an optimization. If you have a case where file system objects can appear "outside of macFUSE's knowledge" (say, on a remote server in the case of a macFUSE-based network file system), then you should NOT enable this option.
+This option enables negative vnode name caching in the kernel. That is, when a file system object name does not exist, macFUSE will remember this upon the first lookup of that name. Thereafter, macFUSE will not call the user space file system upon subsequent lookups for that name, until an object of that name does get created. The negative cache is LRU managed by the kernel. This is an optimization. If you have a case where file system objects can appear "outside of macFUSE's knowledge" (say, on a remote server in the case of a macFUSE-based network file system), then you should not enable this option.
 
 ### noappledouble
 
@@ -128,7 +128,7 @@ This option makes macFUSE deny all types of access to Apple Double (`._`) files 
 
 ### noapplexattr
 
-This option makes macFUSE deny all types of access to extended attributes that begin with the `com.apple.` prefix. On Mac OS X 10.5.x, this is the preferred option if you wish to disallow entities such as resource forks and Finder information.
+This option makes macFUSE deny all types of access to extended attributes that begin with the `com.apple.` prefix. This is the preferred option if you wish to disallow entities such as resource forks and Finder information.
 
 ### nobrowse
 
@@ -136,9 +136,9 @@ This marks a volume as non-browsable in that it indicates that the file system i
 
 ### nolocalcaches
 
-The `nolocalcaches` option disables (in the kernel) the unified buffer cache (UBC), vnode name caching, attribute caching, and readaheads. This means the kernel will have to call the user space file system upon every operation. The purported "benefit" is that the kernel would be able to "pick up" file changes that occur unbeknownst to the kernel.
+The `nolocalcaches` option disables the unified buffer cache (UBC), vnode name caching, attribute caching, and readaheads. This means the kernel will have to call the user space file system upon every operation. The "benefit" is that the kernel might be able to detect remote file changes sooner.
 
-For example, in the case of SSHFS, if a file was changed on the server, macFUSE has no way of knowing about it--with `nolocalcaches`, macFUSE will have no cached information and will be forced to talk to the sshfs program. The SSHFS program has its own cache, which you can also disable using the `cache=no` option. If all caching is thus disabled, all operations would end up going to go to the SFTP server, resulting in an _apparently_ up-to-date view of the remote file system. There are major caveats, however. `nolocalcaches` makes the operating system work in an abnormal mode, so the relevant code paths may not have been well tested. The option also creates significant overhead--file operations could end up being _much_ slower. Besides, since SFTP provides no synchronization or locking, there are no consistency or ordering guarantees if multiple clients write to the same file concurrently. My strong suggestion is to _realize_ that SFTP is merely a utility to access remote data, and not a means of distributed file sharing in the same vein as NFS, AFS, Coda, and so on. Of course, you are welcome to create a true distributed file system based on macFUSE.
+For example, in the case of sshfs, if a file was changed remotely on the server, macFUSE has no way of knowing about it. With `nolocalcaches`, macFUSE will have no cached information and will have to call sshfs upon every operation. The sshfs program has its own cache, which you can also disable using the `cache=no` option. If all caching is thus disabled, all operations would end up going to go to the SFTP server, resulting in an apparently up-to-date view of the remote file system. There are major caveats, however. `nolocalcaches` creates significant overhead. File operations could end up being much slower. Besides, since SFTP provides no synchronization or locking, there are no consistency or ordering guarantees if multiple clients write to the same file concurrently. SFTP is merely a utility to access remote data and not a means of distributed file sharing.
 
 ### noubc
 
@@ -150,7 +150,7 @@ This turns off vnode name caching in the kernel.
 
 ### quiet
 
-The macFUSE user space library ensures at runtime that it is talking to a compatible version of the macFUSE kernel component. If there is a mismatch, macFUSE will show an alert dialog and will also send a notification to the Distributed Notification Center. The `quiet` option will suppress any such alert dialogs.
+The macFUSE user space library ensures at runtime that it is talking to a compatible version of the macFUSE kernel extension. If there is a mismatch, macFUSE will show an alert and will also send a notification to the Distributed Notification Center. The `quiet` option will suppress any such alert.
 
 ### rdonly
 
@@ -162,12 +162,12 @@ By default, the macFUSE user space library runs a file system in multithreaded m
 
 ### volicon
 
-`volicon=PATH`, where `PATH` is path to an icon (.icns) file.
+`volicon=PATH`, where `PATH` is a path to an icon (.icns) file.
 
-You can use the `volicon` option to specify an icon file that would be used as the Desktop icon for the mounted macFUSE volume. macFUSE will then do the needful (simulating Finder information for the root folder, simulating a `/.VolumeIcon.icns` file, etc.) to make the custom volume icon work. Note that macFUSE uses library-level stacking for this--it generates a shim file system atop the regular user space file system, with the shim's only purpose being to simulate what's necessary for the icon to work. NB: the `volicon` argument WILL NOT WORK correctly if you use any other library stack module along with the `volicon` module. To make custom volume icons work alongside other stack modules, you have to specify the modules and their arguments using the "long form" (`volicon=PATH` is a convenience shortcut). For details, see the note at the end of the `CUSTOM_VOLUME_ICON` wiki page.
+You can use the `volicon` option to specify an icon file that should be used as the Desktop icon for the mounted macFUSE volume. macFUSE will then do the needful (simulating Finder information for the root folder, simulating a `/.VolumeIcon.icns` file) to make the custom volume icon work. Note that macFUSE uses library-level stacking for this. It generates a shim file system atop the regular user space file system, with the shim's only purpose being to simulate what's necessary for the icon to work. Please note that `volicon=PATH` is a convenience shortcut for loading the `volicon` module (see `modules` options above) and using the `iconpath=PATH` option.
 
 ### volname
 
 `volname=NAME`, where `NAME` is a string.
 
-You can use the `volname` option to specify a name for the macFUSE volume being mounted. This is the name that would show up on the Desktop. In the absence of this option, macFUSE will automatically generate a name that would incorporate the macFUSE device index and the user space file system being used. For example, an SSHFS mount might have an automatically assigned name "macFUSE Volume 0 (sshfs)".
+You can use the `volname` option to specify a name for the macFUSE volume being mounted. This is the name that will show up in Finder and on the Desktop. In the absence of this option, macFUSE will automatically generate a name that would incorporate the macFUSE device index and the user space file system being used. For example, an sshfs mount might have an automatically assigned name "macFUSE Volume 0 (sshfs)".
