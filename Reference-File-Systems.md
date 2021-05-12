@@ -1,1 +1,1 @@
-See LoopbackFS-C in [demo](https://github.com/macfuse/demo) repository.
+See [LoopbackFS-C](https://github.com/macfuse/demo/tree/master/LoopbackFS-C) in [demo](https://github.com/macfuse/demo) repository.
