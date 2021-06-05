@@ -140,6 +140,10 @@ The `nolocalcaches` option disables the unified buffer cache (UBC), vnode name c
 
 For example, in the case of sshfs, if a file was changed remotely on the server, macFUSE has no way of knowing about it. With `nolocalcaches`, macFUSE will have no cached information and will have to call sshfs upon every operation. The sshfs program has its own cache, which you can also disable using the `cache=no` option. If all caching is thus disabled, all operations would end up going to go to the SFTP server, resulting in an apparently up-to-date view of the remote file system. There are major caveats, however. `nolocalcaches` creates significant overhead. File operations could end up being much slower. Besides, since SFTP provides no synchronization or locking, there are no consistency or ordering guarantees if multiple clients write to the same file concurrently. SFTP is merely a utility to access remote data and not a means of distributed file sharing.
 
+### norm_insensitive
+
+When using the `norm_insensitive` option with a high-level file system, file names are normalized before performing a lookup. File names using different normalization forms will be treated as equal.
+
 ### noubc
 
 This turns off the unified buffer cache (UBC) for the entire macFUSE volume.
