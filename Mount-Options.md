@@ -102,7 +102,7 @@ You can use this option to specify the file system's _type_ name. `NAME` can be 
 
 `iosize=N`, where `N` is the I/O size in bytes.
 
-You can use this option to specify the I/O size macFUSE should use while accessing the hypothetical storage device corresponding to a macFUSE volume. The minimum possible I/O size is 512 bytes, whereas the largest is 32 MiB. The size must also be a power of 2.
+You can use this option to specify the I/O size macFUSE should use while accessing the hypothetical storage device corresponding to a macFUSE volume. The minimum possible I/O size is 16,384 bytes on Apple Silicon and 4,096 bytes on Intel hardware, whereas the largest is 32 MiB. The size must also be a power of 2.
 
 ### jail_symlinks
 
