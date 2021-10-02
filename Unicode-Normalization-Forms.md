@@ -9,7 +9,10 @@ We are going to focus on the following two Unicode normalization forms:
 
 Many characters are known as composites, or precomposed characters. In the Normalization Form D, those characters are decomposed. In the Normalization Form C, they are usually precomposed. The byte string representation of the D form is usually longer than the byte string representation of the C form. 
 
-## Compatibility
+## What does this mean for macFUSE?
 
-Finder and other macOS system tools expect file names to be in the D form. This means when passing file names from your file system implementation to macFUSE, make sure to use the D form. Using the C form can result in unexpected behavior, e.g. file names might not be displayed in Finder under certain conditions.
+Like APFS, macFUSE supports file names that require no more than 255 bytes in the C form.
 
+However, Finder expects file names to be in the (usually longer) D form. This means when passing file names from your file system implementation to macFUSE, make sure to use the D form. Using the C form can result in unexpected behavior, e.g. file names not being displayed in Finder under certain conditions.
+
+macFUSE supports returning file names of up to 1024 bytes from the `readdir` callback. This ensures that you can return the longer D form of non-latin file names, as required by Finder. However, the C form of all file names still needs to fit in 255 bytes.
