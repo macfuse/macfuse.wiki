@@ -1,3 +1,5 @@
+File systems can declare capabilities depending on the API they are built with.
+
 ## libfuse.dylib
 
 ### Capabilities
