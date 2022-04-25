@@ -1,11 +1,11 @@
 ## libfuse.dylib
 
-### Supported standard capabilities:
+### Supported standard capabilities
 
 * `FUSE_CAP_ATOMIC_O_TRUNC`<br>
   The file system supports the `open(2)` flag `O_TRUNC`. 
 
-### macFUSE-specific capabilities: 
+### macFUSE-specific capabilities
 
 * `FUSE_CAP_XTIMES`  
   The file system implements the `getxtimes()` callback and supports returning `crtime` (creation time) and `bkptime` (backup time) for files.
