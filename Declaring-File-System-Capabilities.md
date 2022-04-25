@@ -29,7 +29,7 @@
   The file system implements the `renamex()` callback and supports the flag `FUSE_RENAME_SWAP`. See `renamex_np(2)` for details.
 
 * `FUSE_CAP_NODE_RWLOCK`  
-  The file system supports read/write node locking.
+  The file system supports read/write node locking. Declare this capability, if the file system is thread safe with respect to file system operations involving the same node. Otherwise, file system operations involving the same node are processed serially.
 
 ### Example
 
