@@ -34,7 +34,7 @@ File systems can declare capabilities depending on the API they are built with.
 
 ### Example
 
-See `loopback_init()` in the [LoopbackFS-C](https://github.com/macfuse/demo/tree/master/LoopbackFS-C) reference file system.
+See `loopback_init()` in the [LoopbackFS-C](https://github.com/macfuse/demo/tree/master/LoopbackFS-C) demo file system.
 
 ```c
 void *
@@ -82,7 +82,7 @@ loopback_init(struct fuse_conn_info *conn)
 
 ### Examples
 
-See `[GMUserFileSystemOperations attributesOfFileSystemForPath:error:]` in the [LoopbackFS-ObjC](https://github.com/macfuse/demo/tree/master/LoopbackFS-ObjC) reference file system.
+See `[GMUserFileSystemOperations attributesOfFileSystemForPath:error:]` in the [LoopbackFS-ObjC](https://github.com/macfuse/demo/tree/master/LoopbackFS-ObjC) demo file system.
 
 ```Objective-C
 - (NSDictionary *)attributesOfFileSystemForPath:(NSString *)path
@@ -122,7 +122,7 @@ See `[GMUserFileSystemOperations attributesOfFileSystemForPath:error:]` in the [
 }
 ```
 
-See `attributesOfFileSystem(forPath:)` in the [LoopbackFS-Swift](https://github.com/macfuse/demo/tree/master/LoopbackFS-Swift) reference file system.
+See `attributesOfFileSystem(forPath:)` in the [LoopbackFS-Swift](https://github.com/macfuse/demo/tree/master/LoopbackFS-Swift) demo file system.
 
 ```Swift
 override func attributesOfFileSystem(forPath path: String!) throws -> [AnyHashable : Any] {
