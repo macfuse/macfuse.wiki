@@ -1,39 +1,38 @@
 ## libfuse.dylib
 
-### Supported standard capabilities
+### Capabilities
 
 * `FUSE_CAP_ATOMIC_O_TRUNC`<br>
   The file system supports the `open(2)` flag `O_TRUNC`. 
 
-### macFUSE-specific capabilities
-
 * `FUSE_CAP_XTIMES`  
   The file system implements the `getxtimes()` callback and supports returning `crtime` (creation time) and `bkptime` (backup time) for files.
-
-* `FUSE_CAP_VOL_RENAME`  
-  The file system supports renaming the mounted volume. Note, this requires specifying a device path when mounting the volume using the `fsname` option.
 
 * `FUSE_CAP_CASE_INSENSITIVE`  
   The file system is case insensitive. By default macFUSE file systems are case sensitive. 
 
-* `FUSE_CAP_EXCHANGE_DATA`  
-  The file system supports `exchangedata(2)` natively. `exchangedata(2)` was deprecated in macOS 10.13, support in macFUSE was dropped in macOS 11. Implement support for `renamex_np(2)` instead and declare `FUSE_CAP_RENAME_SWAP`.
+* `FUSE_CAP_NODE_RWLOCK`  
+  The file system supports read/write node locking. Declare this capability, if the file system is thread safe with respect to file system operations involving the same node. Otherwise, file system operations involving the same node are processed serially.
 
 * `FUSE_CAP_ALLOCATE`  
   The file system implements the `fallocate()` callback and supports preallocating file space. See `fcntl(2)` (`F_PREALLOCATE`) for details.
 
-* `FUSE_CAP_RENAME_EXCL`  
-  The file system implements the `renamex()` callback and supports the flag `FUSE_RENAME_EXCL`. See `renamex_np(2)` for details.
+* `FUSE_CAP_EXCHANGE_DATA`  
+  The file system supports `exchangedata(2)` natively. `exchangedata(2)` was deprecated in macOS 10.13, support in macFUSE was dropped in macOS 11. Implement support for `renamex_np(2)` instead and declare `FUSE_CAP_RENAME_SWAP`.
 
 * `FUSE_CAP_RENAME_SWAP`  
   The file system implements the `renamex()` callback and supports the flag `FUSE_RENAME_SWAP`. See `renamex_np(2)` for details.
 
-* `FUSE_CAP_NODE_RWLOCK`  
-  The file system supports read/write node locking. Declare this capability, if the file system is thread safe with respect to file system operations involving the same node. Otherwise, file system operations involving the same node are processed serially.
+* `FUSE_CAP_RENAME_EXCL`  
+  The file system implements the `renamex()` callback and supports the flag `FUSE_RENAME_EXCL`. See `renamex_np(2)` for details.
+
+* `FUSE_CAP_VOL_RENAME`  
+  The file system supports renaming the mounted volume. Note, this requires specifying a device path when mounting the volume using the `fsname` option.
+
 
 ### Example
 
-See function `loopback_init()` in the [LoopbackFS-C](https://github.com/macfuse/demo/tree/master/LoopbackFS-C) reference file system.
+See `loopback_init()` in the [LoopbackFS-C](https://github.com/macfuse/demo/tree/master/LoopbackFS-C) reference file system.
 
 ```c
 void *
@@ -53,9 +52,35 @@ loopback_init(struct fuse_conn_info *conn)
 
 ## macFUSE.framework
 
+### Capabilities
+
+* `kGMUserFileSystemVolumeSupportsExtendedDatesKey`  
+  The file system supports the attributes `NSFileCreationDate` and `kGMUserFileSystemFileBackupDateKey`.
+
+* `kGMUserFileSystemVolumeSupportsCaseSensitiveNamesKey`  
+  The file system is case sensitive. By default macFUSE file systems are case sensitive.
+
+* `kGMUserFileSystemVolumeSupportsReadWriteNodeLockingKey`  
+  The file system supports read/write node locking. Declare this capability, if the file system is thread safe with respect to file system operations involving the same node. Otherwise, file system operations involving the same node are processed serially.
+
+* `kGMUserFileSystemVolumeSupportsAllocateKey`  
+  The file system implements the `[GMUserFileSystemOperations preallocateFileAtPath:userData:options:offset:length:error:]` delegate method and supports supports preallocating file space. See `fcntl(2)` (`F_PREALLOCATE`) for details.
+
+* `kGMUserFileSystemVolumeSupportsExchangeDataKey`  
+  The file system implements the `[GMUserFileSystemOperations exchangeDataOfItemAtPath:withItemAtPath:error:]` delegate method and supports `exchangedata(2)` natively. `exchangedata(2)` was deprecated in macOS 10.13, support in macFUSE was dropped in macOS 11. Implement support for `renamex_np(2)` instead and declare `kGMUserFileSystemVolumeSupportsSwapRenamingKey`.
+
+* `kGMUserFileSystemVolumeSupportsSwapRenamingKey`  
+  The file system supports the rename option `GMUserFileSystemMoveOptionSwap`. See `renamex_np(2)` for details.
+
+* `kGMUserFileSystemVolumeSupportsExclusiveRenamingKey`  
+  The file system supports the rename option `GMUserFileSystemMoveOptionExclusive`. See `renamex_np(2)` for details.
+
+* `kGMUserFileSystemVolumeSupportsSetVolumeNameKey`  
+  The file system implements the `[GMUserFileSystemOperations setAttributes:ofFileSystemAtPath:error:]` delegate method and supports the attribute `kGMUserFileSystemVolumeNameKey`. Note, this requires specifying a device path when mounting the volume using the `fsname` option.
+
 ### Examples
 
-See method `[GMUserFileSystemOperations attributesOfFileSystemForPath:error:]` in the [LoopbackFS-ObjC](https://github.com/macfuse/demo/tree/master/LoopbackFS-ObjC) reference file system.
+See `[GMUserFileSystemOperations attributesOfFileSystemForPath:error:]` in the [LoopbackFS-ObjC](https://github.com/macfuse/demo/tree/master/LoopbackFS-ObjC) reference file system.
 
 ```Objective-C
 - (NSDictionary *)attributesOfFileSystemForPath:(NSString *)path
@@ -95,7 +120,7 @@ See method `[GMUserFileSystemOperations attributesOfFileSystemForPath:error:]` i
 }
 ```
 
-See function `attributesOfFileSystem(forPath:)` in the [LoopbackFS-Swift](https://github.com/macfuse/demo/tree/master/LoopbackFS-Swift) reference file system.
+See `attributesOfFileSystem(forPath:)` in the [LoopbackFS-Swift](https://github.com/macfuse/demo/tree/master/LoopbackFS-Swift) reference file system.
 
 ```Swift
 override func attributesOfFileSystem(forPath path: String!) throws -> [AnyHashable : Any] {
