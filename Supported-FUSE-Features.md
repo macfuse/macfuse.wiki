@@ -1,4 +1,4 @@
-macFUSE support ABI version 7.8 to 7.19. However, not all FUSE operations are supported by macFUSE.
+macFUSE support ABI versions 7.8 to 7.19. However, not all FUSE operations or notifications are supported by macFUSE.
 
 ## Operations
 
