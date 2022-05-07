@@ -1,0 +1,1 @@
+macFUSE currently support ABI version 7.8 to 7.19. However, not all FUSE operations are supported on macOS.
