@@ -1,23 +1,69 @@
-Download the latest release of macFUSE from https://macfuse.io, double click the downloaded file and run the installer.
+## What is macFUSE?
 
-## Intel Macs
+macFUSE is a software package that brings support for third party user space file systems to macOS. The content of those file system can come from local disks, cloud storage services, or any other source. There are countless third party products that rely on macFUSE to provide file system integration.
 
-On Intel Macs you get a prompt when trying to load the macFUSE kernel extension for the first time. Follow the instructions and open System Preferences, navigate to the Security & Privacy settings and click on the "Allow" button. Then reboot your Mac and you are good to go.
+## How to install macFUSE?
 
-## Apple Silicon Macs
+Download the latest version of macFUSE from https://macfuse.io or https://github.com/macfuse/macfuse/releases, then double click the downloaded file and run the installer.
 
-On Apple Silicon Macs you get a prompt when trying to load the macFUSE kernel extension for the first time, just like on Intel Macs. Then you'll need to open System Preferences and navigate to the Security & Privacy settings, just like on Intel Macs.
+<img width="618" src="https://user-images.githubusercontent.com/716336/186712466-6d8850a6-115e-400d-a9b5-f5b1bb111d73.png">
 
-By default, third-party kernel extensions are disabled on Apple Silicon Macs. If you have not already enabled support for third-party kernel extensions, follow the instructions displayed in the Security & Privacy settings. This involves rebooting your Mac into recovery mode.
+Please note: Although it is possible to install macFUSE using a package manager it is recommended to download the latest release from the macFUSE website instead. The macFUSE packages available through package managers are not managed by the macFUSE developers.  
 
-When you are back in macOS, try mounting the macFUSE-based file system again. You will receive another prompt, open System Preferences again, navigate to the Security & Privacy settings and click on the "Allow" button. Then reboot your Mac and you are good to go.
+### Enabling support for third party kernel extensions (Apple Silicon Macs)
 
-## Troubleshooting
+On Apple Silicon Macs the following prompt will be displayed when trying to load a kernel extension for the first time.
 
-Make sure to install all available update for your macOS release and use the latest version of macFUSE.
+<img width="372" src="https://user-images.githubusercontent.com/716336/186743673-c1862904-10c5-4f70-a3d5-07d030d3c514.png">
 
-If the above procedure does not work for you, you are most likely running into a macOS bug. Some users recommend disabling System Integrity Protection to get the kernel extension to load on affected Macs. While this seems to work reliably, it is not recommended. Disabling System Integrity protection bypasses the macOS bug, but it also reduces the security of your Mac greatly.
+Click on the "Open Security Preferences" button. This will open the Security & Privacy system preferences.
+
+<img width="780" src="https://user-images.githubusercontent.com/716336/186742980-0f248522-3ac8-457e-9d12-9cfbb4567e69.png">
+
+By default, third-party kernel extensions are disabled on Apple Silicon Macs. Click on the lock in the lower left corner of the window and enter your login password. Then click on the "Enable system extensions" button. 
+
+<img width="780" src="https://user-images.githubusercontent.com/716336/186743269-829a2bc4-f52d-45d0-8534-f3be49f881a8.png">
+
+Click on "Shut Down". After your Mac has shut down, press and hold the Touch ID or power button of your Mac to start the Recovery environment and launch Startup Security Utility.
+
+<br>
+<img width="729" src="https://user-images.githubusercontent.com/716336/186741210-32add05b-efd9-4633-a913-7639a77efb9e.png">
+<br>
+<br>
+
+Select the macOS volume you want to update the security policies for. Usually there is only one volume. Then click on the "Security Policy" button. 
+
+<br>
+<img width="729" src="https://user-images.githubusercontent.com/716336/186741256-e1e5351c-4282-40cc-950e-a5eeb22b9b26.png">
+<br>
+<br>
+
+Select "Reduced Security" and enable "Allow user management of kernel extensions from identified developers". Then click on "OK", enter your login password when prompted and restart your Mac.
+
+### Allow the macFUSE kernel extension to load (Apple Silicon and Intel Macs)
+
+On Apple Silicon and Intel Macs the following prompt will be displayed when trying to use macFUSE for the first time or after after installing a macFUSE update.
+
+<img width="372" src="https://user-images.githubusercontent.com/716336/186746555-f213ae7f-5ac8-4038-822a-d703e925fc8a.png">
+
+Click on "Open Security Preferences".
+
+<img width="780" src="https://user-images.githubusercontent.com/716336/186746692-87af993b-d1e6-4136-87fb-fe0949d6c813.png">
+
+Click on the lock in the lower left corner of the window and enter your login password. Then click on the "Allow" button.
+
+<img width="780" src="https://user-images.githubusercontent.com/716336/186746880-3b387c60-1e7d-44b2-9e7c-51748ed4d87b.png">
+
+After restarting your Mac you can use macFUSE.  
+
+### Troubleshooting Tips
+
+* Make sure to install all available update for your macOS release and use the latest version of macFUSE.
+
+* If the above procedure does not work for you and you are are asked to allow loading the macFUSE kernel extension again even so you just did, you are most likely running into a macOS bug. Some users recommend disabling System Integrity Protection to get the kernel extension to load on affected Macs. While this seems to work reliably, it is not recommended. Disabling System Integrity protection bypasses the macOS bug, but it also reduces the security of your Mac greatly.
+
+* Report the issue to Apple. You can use Apple's Feedback Assistent app to do so. Use Spotlight to open it or navigate to `/System/Library/CoreServices/Applications` in Finder.
+
+### Notes
 
 macFUSE does not require you to disable Gatekeeper or System Integrity Protection. All official macFUSE releases are digitally signed and approved by Apple's Notary Service. This means macFUSE is compatible with Gatekeeper and System Integrity Protection. 
-
-Report the issue to Apple. You can use Apple's Feedback Assistent app to do so. Use Spotlight to open it or navigate to `/System/Library/CoreServices/Applications` in Finder.
