@@ -1,4 +1,6 @@
-macFUSE is a software package for macOS that lets non-privileged users create their own file systems without having to write a single line of kernel code. This is achieved by running file system code in user space while the macFUSE kernel extension provides a "bridge" to the actual kernel interfaces.
+macFUSE is a software package that brings support for third party user space file systems to macOS. The content of those file system can come from local disks, cloud storage services, or any other source. There are countless third party products that rely on macFUSE to provide file system integration.
+
+macFUSE lets developers create file systems without having to write a single line of kernel code. This is achieved by running file system code in user space while the macFUSE kernel extension provides a "bridge" to the actual kernel interfaces.
 
 About macFUSE
 -------------
