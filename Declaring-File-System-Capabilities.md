@@ -11,7 +11,7 @@ File systems can declare capabilities depending on the API they are built with.
   The file system implements the `getxtimes()` callback and supports returning `crtime` (creation time) and `bkptime` (backup time) for files.
 
 * `FUSE_CAP_CASE_INSENSITIVE`  
-  The file system is case insensitive. By default macFUSE file systems are case sensitive. 
+  The file system is case insensitive. By default, macFUSE file systems are case sensitive. 
 
 * `FUSE_CAP_NODE_RWLOCK`  
   The file system supports read/write node locking. Declare this capability, if the file system is thread safe with respect to file system operations involving the same node. Otherwise, file system operations involving the same node are processed serially.
