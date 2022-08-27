@@ -9,7 +9,9 @@ macFUSE provides multiple APIs for developing full-featured user space file syst
 This is the low-level macFUSE kernel interface. It is not intended to be used for developing file systems and is only mentioned for completeness. The kernel interface is used by user space libraries such as libfuse.dylib to receive messages (file system operations) from the macFUSE kernel extension and pass the requested information back to the kernel.
 
 The messages passed between the kernel and user space are defined in [fuse_kernel.h](https://github.com/macfuse/library/blob/master/include/fuse_kernel.h).
- 
+
+See [[FUSE Features]] for a list of all supported FUSE ABI messages supported by macFUSE.
+
 ## libfuse.dylib
 
 libfuse.dylib provides a low-level and a high-level API for developing file systems.
