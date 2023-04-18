@@ -6,7 +6,7 @@ macFUSE is a software package that brings support for third party user space fil
 
 Download the latest version of macFUSE from https://macfuse.io or https://github.com/macfuse/macfuse/releases, then double click the downloaded file and run the installer.
 
-<img width="618" src="https://user-images.githubusercontent.com/716336/186712466-6d8850a6-115e-400d-a9b5-f5b1bb111d73.png">
+<img width="662" src="https://user-images.githubusercontent.com/716336/232920283-01ed498e-c9f6-4bcf-a43a-bca58959498b.png">
 
 Please note: Although it is possible to install macFUSE using a package manager it is recommended to download the latest release from the macFUSE website instead. The macFUSE packages available through package managers are not managed by the macFUSE developers.  
 
