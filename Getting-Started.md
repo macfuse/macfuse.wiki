@@ -21,11 +21,11 @@ Please note: Although it is possible to install macFUSE using a package manager 
 >
 > <img width="372" src="https://user-images.githubusercontent.com/716336/232904088-3a7fb9f0-560a-4d43-9828-52c2816f1539.png">
 >
-> Click on the "Open Security Preferences" button. This will open the Security & Privacy system preferences.
+> Click on the "Open System Settings" button. This will open the Privacy & Security settings.
 >
 > <img width="827" src="https://user-images.githubusercontent.com/716336/232904406-fd8102df-ef11-46cc-9a0e-54b199484771.png">
 >
-> By default, third-party kernel extensions are disabled on Apple Silicon Macs. Click on the lock in the lower left corner of the window and enter your login password. Then click on the "Enable system extensions" button. 
+> By default, third-party kernel extensions are disabled on Apple Silicon Macs. Click on the "Enable System Extensions…" button and enter your login password when prompted. 
 >
 > <img width="827" src="https://user-images.githubusercontent.com/716336/232904736-a4d30803-b24e-4167-8e8d-ecd0944f8f19.png">
 >
