@@ -12,19 +12,47 @@ Please note: Although it is possible to install macFUSE using a package manager 
 
 ### Enabling support for third party kernel extensions (Apple Silicon Macs)
 
-On Apple Silicon Macs the following prompt will be displayed when trying to load a kernel extension for the first time.
+<details open>
+<summary>macOS 13</summary>
 
-<img width="372" src="https://user-images.githubusercontent.com/716336/186743673-c1862904-10c5-4f70-a3d5-07d030d3c514.png">
+<br>
 
-Click on the "Open Security Preferences" button. This will open the Security & Privacy system preferences.
+> On Apple Silicon Macs the following prompt will be displayed when trying to load a kernel extension for the first time.
+>
+> <img width="372" src="https://user-images.githubusercontent.com/716336/186743673-c1862904-10c5-4f70-a3d5-07d030d3c514.png">
+>
+> Click on the "Open Security Preferences" button. This will open the Security & Privacy system preferences.
+>
+> <img width="780" src="https://user-images.githubusercontent.com/716336/186742980-0f248522-3ac8-457e-9d12-9cfbb4567e69.png">
+>
+> By default, third-party kernel extensions are disabled on Apple Silicon Macs. Click on the lock in the lower left corner of the window and enter your login password. Then click on the "Enable system extensions" button. 
+>
+> <img width="780" src="https://user-images.githubusercontent.com/716336/186743269-829a2bc4-f52d-45d0-8534-f3be49f881a8.png">
+>
+> Click on "Shut Down". After your Mac has shut down, press and hold the Touch ID or power button of your Mac to start the Recovery environment and launch Startup Security Utility.
 
-<img width="780" src="https://user-images.githubusercontent.com/716336/186742980-0f248522-3ac8-457e-9d12-9cfbb4567e69.png">
+</details>
 
-By default, third-party kernel extensions are disabled on Apple Silicon Macs. Click on the lock in the lower left corner of the window and enter your login password. Then click on the "Enable system extensions" button. 
+<details>
+<summary>macOS 12 and earlier</summary>
 
-<img width="780" src="https://user-images.githubusercontent.com/716336/186743269-829a2bc4-f52d-45d0-8534-f3be49f881a8.png">
+<br>
 
-Click on "Shut Down". After your Mac has shut down, press and hold the Touch ID or power button of your Mac to start the Recovery environment and launch Startup Security Utility.
+> On Apple Silicon Macs the following prompt will be displayed when trying to load a kernel extension for the first time.
+>
+> <img width="372" src="https://user-images.githubusercontent.com/716336/186743673-c1862904-10c5-4f70-a3d5-07d030d3c514.png">
+>
+> Click on the "Open Security Preferences" button. This will open the Security & Privacy system preferences.
+>
+> <img width="780" src="https://user-images.githubusercontent.com/716336/186742980-0f248522-3ac8-457e-9d12-9cfbb4567e69.png">
+>
+> By default, third-party kernel extensions are disabled on Apple Silicon Macs. Click on the lock in the lower left corner of the window and enter your login password. Then click on the "Enable system extensions" button. 
+>
+> <img width="780" src="https://user-images.githubusercontent.com/716336/186743269-829a2bc4-f52d-45d0-8534-f3be49f881a8.png">
+>
+> Click on "Shut Down". After your Mac has shut down, press and hold the Touch ID or power button of your Mac to start the Recovery environment and launch Startup Security Utility.
+
+</details>
 
 <br>
 <img width="729" src="https://user-images.githubusercontent.com/716336/186741210-32add05b-efd9-4633-a913-7639a77efb9e.png">
@@ -42,23 +70,51 @@ Select "Reduced Security" and enable "Allow user management of kernel extensions
 
 ### Allow the macFUSE kernel extension to load (Apple Silicon and Intel Macs)
 
-On Apple Silicon and Intel Macs the following prompt will be displayed when trying to use macFUSE for the first time or after after installing a macFUSE update.
+<details open>
+<summary>macOS 13</summary>
 
-<img width="372" src="https://user-images.githubusercontent.com/716336/186746555-f213ae7f-5ac8-4038-822a-d703e925fc8a.png">
+<br>
 
-Click on "Open Security Preferences".
+> On Apple Silicon and Intel Macs the following prompt will be displayed when trying to use macFUSE for the first time or after after installing a macFUSE update.
+>
+> <img width="372" src="https://user-images.githubusercontent.com/716336/232854457-af6777ec-0835-460b-8d08-b5145838d79e.png">
+>
+> Click on "Open System Settings".
+>
+> <img width="827" src="https://user-images.githubusercontent.com/716336/232852468-902cc2fe-34ad-48fc-9e4f-26ec6a647979.png">
+>
+> Click on the "Allow" button. You will be asked for your login password.
+>
+> <img width="827" src="https://user-images.githubusercontent.com/716336/232852056-d75fbefb-1738-4369-8e6e-737f015c57ad.png">
+>
+> After restarting your Mac you can use macFUSE.  
 
-<img width="780" src="https://user-images.githubusercontent.com/716336/186746692-87af993b-d1e6-4136-87fb-fe0949d6c813.png">
+</details>
 
-Click on the lock in the lower left corner of the window and enter your login password. Then click on the "Allow" button.
+<details>
+<summary>macOS 12 and earlier</summary>
 
-<img width="780" src="https://user-images.githubusercontent.com/716336/186746880-3b387c60-1e7d-44b2-9e7c-51748ed4d87b.png">
+<br>
 
-After restarting your Mac you can use macFUSE.  
+> On Apple Silicon and Intel Macs the following prompt will be displayed when trying to use macFUSE for the first time or after after installing a macFUSE update.
+>
+> <img width="372" src="https://user-images.githubusercontent.com/716336/186746555-f213ae7f-5ac8-4038-822a-d703e925fc8a.png">
+>
+> Click on "Open Security Preferences".
+>
+> <img width="780" src="https://user-images.githubusercontent.com/716336/186746692-87af993b-d1e6-4136-87fb-fe0949d6c813.png">
+>
+> Click on the lock in the lower left corner of the window and enter your login password. Then click on the "Allow" button.
+>
+> <img width="780" src="https://user-images.githubusercontent.com/716336/186746880-3b387c60-1e7d-44b2-9e7c-51748ed4d87b.png">
+>
+> After restarting your Mac you can use macFUSE.  
+
+</details>
 
 ### Troubleshooting Tips
 
-* Make sure to install all available update for your macOS release and use the latest version of macFUSE.
+* Make sure to install all available updates for your macOS release and use the latest version of macFUSE.
 
 * If the above procedure does not work for you and you are are asked to allow loading the macFUSE kernel extension again even so you just did, you are most likely running into a macOS bug. Some users recommend disabling System Integrity Protection to get the kernel extension to load on affected Macs. While this seems to work reliably, it is not recommended. Disabling System Integrity protection bypasses the macOS bug, but it also reduces the security of your Mac greatly.
 
