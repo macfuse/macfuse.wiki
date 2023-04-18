@@ -30,6 +30,20 @@ Please note: Although it is possible to install macFUSE using a package manager 
 > <img width="827" src="https://user-images.githubusercontent.com/716336/232904736-a4d30803-b24e-4167-8e8d-ecd0944f8f19.png">
 >
 > Click on "Shut Down". After your Mac has shut down, press and hold the Touch ID or power button of your Mac to start the Recovery environment and launch Startup Security Utility.
+>
+> <br>
+> <img width="661" src="https://user-images.githubusercontent.com/716336/232919624-d90f2b4c-0be8-4f11-8488-bea023392068.png">
+> <br>
+> <br>
+>
+> Select the macOS volume you want to update the security policies for. Usually there is only one volume. Then click on the "Security Policy…" button. 
+>
+> <br>
+> <img width="661" alt="2" src="https://user-images.githubusercontent.com/716336/232919686-341cb980-1437-428d-a052-1fe0e164d7e0.png">
+> <br>
+> <br>
+>
+> Select "Reduced Security" and enable "Allow user management of kernel extensions from identified developers". Then click on "OK", enter your login password when prompted and restart your Mac.
 
 </details>
 
@@ -46,27 +60,27 @@ Please note: Although it is possible to install macFUSE using a package manager 
 >
 > <img width="780" src="https://user-images.githubusercontent.com/716336/186742980-0f248522-3ac8-457e-9d12-9cfbb4567e69.png">
 >
-> By default, third-party kernel extensions are disabled on Apple Silicon Macs. Click on the lock in the lower left corner of the window and enter your login password. Then click on the "Enable system extensions" button. 
+> By default, third-party kernel extensions are disabled on Apple Silicon Macs. Click on the lock in the lower left corner of the window and enter your login password. Then click on the "Enable system extensions…" button. 
 >
 > <img width="780" src="https://user-images.githubusercontent.com/716336/186743269-829a2bc4-f52d-45d0-8534-f3be49f881a8.png">
 >
 > Click on "Shut Down". After your Mac has shut down, press and hold the Touch ID or power button of your Mac to start the Recovery environment and launch Startup Security Utility.
+>
+> <br>
+> <img width="729" src="https://user-images.githubusercontent.com/716336/186741210-32add05b-efd9-4633-a913-7639a77efb9e.png">
+> <br>
+> <br>
+>
+> Select the macOS volume you want to update the security policies for. Usually there is only one volume. Then click on the "Security Policy…" button. 
+>
+> <br>
+> <img width="729" src="https://user-images.githubusercontent.com/716336/186741256-e1e5351c-4282-40cc-950e-a5eeb22b9b26.png">
+> <br>
+> <br>
+>
+> Select "Reduced Security" and enable "Allow user management of kernel extensions from identified developers". Then click on "OK", enter your login password when prompted and restart your Mac.
 
 </details>
-
-<br>
-<img width="729" src="https://user-images.githubusercontent.com/716336/186741210-32add05b-efd9-4633-a913-7639a77efb9e.png">
-<br>
-<br>
-
-Select the macOS volume you want to update the security policies for. Usually there is only one volume. Then click on the "Security Policy" button. 
-
-<br>
-<img width="729" src="https://user-images.githubusercontent.com/716336/186741256-e1e5351c-4282-40cc-950e-a5eeb22b9b26.png">
-<br>
-<br>
-
-Select "Reduced Security" and enable "Allow user management of kernel extensions from identified developers". Then click on "OK", enter your login password when prompted and restart your Mac.
 
 ### Allow the macFUSE kernel extension to load (Apple Silicon and Intel Macs)
 
