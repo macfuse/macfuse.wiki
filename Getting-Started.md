@@ -19,15 +19,15 @@ Please note: Although it is possible to install macFUSE using a package manager 
 
 > On Apple Silicon Macs the following prompt will be displayed when trying to load a kernel extension for the first time.
 >
-> <img width="372" src="https://user-images.githubusercontent.com/716336/186743673-c1862904-10c5-4f70-a3d5-07d030d3c514.png">
+> <img width="372" src="https://user-images.githubusercontent.com/716336/232904088-3a7fb9f0-560a-4d43-9828-52c2816f1539.png">
 >
 > Click on the "Open Security Preferences" button. This will open the Security & Privacy system preferences.
 >
-> <img width="780" src="https://user-images.githubusercontent.com/716336/186742980-0f248522-3ac8-457e-9d12-9cfbb4567e69.png">
+> <img width="827" src="https://user-images.githubusercontent.com/716336/232904406-fd8102df-ef11-46cc-9a0e-54b199484771.png">
 >
 > By default, third-party kernel extensions are disabled on Apple Silicon Macs. Click on the lock in the lower left corner of the window and enter your login password. Then click on the "Enable system extensions" button. 
 >
-> <img width="780" src="https://user-images.githubusercontent.com/716336/186743269-829a2bc4-f52d-45d0-8534-f3be49f881a8.png">
+> <img width="827" src="https://user-images.githubusercontent.com/716336/232904736-a4d30803-b24e-4167-8e8d-ecd0944f8f19.png">
 >
 > Click on "Shut Down". After your Mac has shut down, press and hold the Touch ID or power button of your Mac to start the Recovery environment and launch Startup Security Utility.
 
