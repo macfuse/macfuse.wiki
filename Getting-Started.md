@@ -1,6 +1,13 @@
 ## What is macFUSE?
 
-macFUSE is a software package that brings support for third party user space file systems to macOS. The content of those file system can come from local disks, cloud storage services, or any other source. There are countless third party products that rely on macFUSE to provide file system integration.
+macFUSE is a software package that brings support for FUSE file systems to macOS. FUSE file systems are regular applications that run in user space as opposed to kernel extensions. There are many third party products that rely on macFUSE to provide file system integration.
+
+macFUSE enables developing file systems for many use cases, including but not limited to:
+
+* File system integrating of cloud storage services
+* Transparent encryption and decryption of files
+* Accessing volumes whose format is not supported by macOS
+* App-specific virtual volumes
 
 ## How to install macFUSE?
 
