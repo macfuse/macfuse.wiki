@@ -21,6 +21,8 @@ During the installation/update process you will be prompted to allow loading the
 
 ### Enabling support for third party kernel extensions (Apple Silicon Macs)
 
+Enabling support for third party kernel extensions is only needed when using macFUSE for the first time on an Apple Silicon Mac. In case you already enabled support for third party kernel extensions, continue with [Allow the macFUSE kernel extension to load](#allow-the-macfuse-kernel-extension-to-load-apple-silicon-and-intel-macs).
+
 <details open>
 <summary>macOS 13</summary>
 
