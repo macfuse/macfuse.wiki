@@ -10,6 +10,8 @@ Download the latest version of macFUSE from https://macfuse.io or https://github
 
 Please note: Although it is possible to install macFUSE using a package manager it is recommended to download the latest release from the macFUSE website instead. The macFUSE packages available through package managers are not managed by the macFUSE developers.  
 
+During the installation/update process you will be prompted to allow loading the macFUSE kernel extension. macFUSE enables developers to create file systems without having to write a single line of kernel code. The macFUSE kernel extension bridges the gap between user space file systems and the macOS kernel.   
+
 ### Enabling support for third party kernel extensions (Apple Silicon Macs)
 
 <details open>
