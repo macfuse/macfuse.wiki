@@ -62,6 +62,10 @@ macFUSE supports access control lists (ACLs). The `extended_security` option ena
 
 The `-f` option causes a user space file system to run in foreground mode.
 
+### fair_locking
+
+By default, macFUSE uses an unfair locking mechanism to ensure file system consistency. This can lead to issues when the file system is processing an extreme amount of operations in parallel. In this case, some file system operations might be delayed too long for real-time tasks. The "fair_locking" option ensures that file system operations are processed fairly. Fair locking comes a little performance overhead compared to unfair locking, but it might be the better option when dealing with high pressure situations.
+
 ### fsid
 
 `fsid=N`, where N is a 24-bit integer (0 and 0xFFFFFF not valid).
