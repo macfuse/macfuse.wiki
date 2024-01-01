@@ -4,7 +4,7 @@ File systems can declare capabilities depending on the API they are built with.
 
 ### Capabilities
 
-* `FUSE_CAP_ATOMIC_O_TRUNC`<br>
+* `FUSE_CAP_ATOMIC_O_TRUNC`  
   The file system supports the `open(2)` flag `O_TRUNC`. 
 
 * `FUSE_CAP_XTIMES`  
@@ -31,6 +31,24 @@ File systems can declare capabilities depending on the API they are built with.
 * `FUSE_CAP_VOL_RENAME`  
   The file system supports renaming the mounted volume. Note, this requires specifying a device path when mounting the volume using the `fsname` option.
 
+* `FUSE_CAP_ACCESS_EXTENDED`  
+  The file system supports the following extended access modes in the `access()` callback. 
+
+  ```
+  _READ_OK        read file data / read directory
+  _WRITE_OK       write file data / add file to directory
+  _EXECUTE_OK     execute file / search in directory
+  _DELETE_OK      delete file / delete directory
+  _APPEND_OK      append to file / add subdirectory to directory
+  _RMFILE_OK      remove file from directory
+  _RATTR_OK       read basic attributes
+  _WATTR_OK       write basic attributes
+  _REXT_OK        read extended attributes
+  _WEXT_OK        write extended attributes
+  _RPERM_OK       read permissions
+  _WPERM_OK       write permissions
+  _CHOWN_OK       change ownership
+  ```
 
 ### Example
 
