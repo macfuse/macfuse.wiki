@@ -1,4 +1,4 @@
-### I cannot edit files on my NTFS-formatted volume or copy new file to the volume. What's wrong?
+## I cannot edit files on my NTFS-formatted volume or copy new file to the volume. What's wrong?
 
 macFUSE is a building block and provides a software development kit for developing file systems. It can be used for developing third-party file systems capable of accessing NTFS-formatted volumes. Please note that macFUSE on its own does not allow you to access NTFS-formatted volumes. 
 
