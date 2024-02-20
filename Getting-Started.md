@@ -143,6 +143,14 @@ Enabling support for third party kernel extensions is only needed when using mac
 
 * If the above procedure does not work for you and you are are asked to allow loading the macFUSE kernel extension again even so you just did, you are most likely running into a macOS bug. Some users recommend disabling System Integrity Protection to get the kernel extension to load on affected Macs. While this seems to work reliably, it is not recommended. Disabling System Integrity protection bypasses the macOS bug, but it also reduces the security of your Mac greatly.
 
+* If you are not seeing the "Allow" button after following the above steps, trying to load the macFUSE kernel extension manually might help. Run the following command in Terminal:
+
+  ```
+  sudo /usr/bin/kmutil load -p /Library/Filesystems/macfuse.fs/Contents/Extensions/14/macfuse.kext
+  ```
+
+  Replace the "14" in the above command with the major version number of the current macOS release you are running. You will need to enter your login password, when prompted, for this to work (and your user account needs administrative permissions).  
+
 * Report the issue to Apple. You can use Apple's Feedback Assistent app to do so. Use Spotlight to open it or navigate to `/System/Library/CoreServices/Applications` in Finder.
 
 ## Notes
