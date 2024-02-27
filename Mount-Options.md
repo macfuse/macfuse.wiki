@@ -40,7 +40,7 @@ By default, macFUSE provides a flexible and adaptive mechanism to handle extende
 
 When the kernel sends calls to a user space file system, the latter must reply within some reasonably short time limit, otherwise those calls, and in turn the application that made those calls, will "hang". User programs cannot be completely trusted as they could inadvertently or maliciously fail to respond forever. A typical example is when the file system has a bug that has caused it to crash. In this case, the file system will never respond. Another typical example is that of a network operation performed by the file system taking too long. The kernel can't tell what is really going on, but it does have to guard against hangs.
 
-If you need more control, you can tweak things on a per-mount basis. The `daemon_timeout` option lets you specify the aforementioned time limit in seconds. The default timeout is 60 seconds. Inn case there _is_ a timeout, the volume will be automatically ejected (data in any open files may be lost).
+If you need more control, you can tweak things on a per-mount basis. The `daemon_timeout` option lets you specify the aforementioned time limit in seconds. The default timeout is 60 seconds. In case there _is_ a timeout, the volume will be automatically ejected (data in any open files may be lost).
 
 ### debug
 
