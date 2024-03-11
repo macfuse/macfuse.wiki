@@ -141,6 +141,8 @@ Enabling support for third party kernel extensions is only needed when using mac
 
 * Make sure to install all available updates for your macOS release and use the latest version of macFUSE.
 
+* Recent version of macOS do not support loading third-party kernel extensions when booting from external volumes. There is no known workaround. This is a limitation of macOS, not macFUSE.
+
 * If the above procedure does not work for you and you are are asked to allow loading the macFUSE kernel extension again even so you just did, you are most likely running into a macOS bug. Some users recommend disabling System Integrity Protection to get the kernel extension to load on affected Macs. While this seems to work reliably, it is not recommended. Disabling System Integrity protection bypasses the macOS bug, but it also reduces the security of your Mac greatly.
 
 * If you are not seeing the "Allow" button after following the above steps, trying to load the macFUSE kernel extension manually might help. Run the following command in Terminal:
