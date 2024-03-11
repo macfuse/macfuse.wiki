@@ -141,9 +141,11 @@ Enabling support for third party kernel extensions is only needed when using mac
 
 * Make sure to install all available updates for your macOS release and use the latest version of macFUSE.
 
-* Recent version of macOS do not support loading third-party kernel extensions when booting from external volumes. There is no known workaround. This is a limitation of macOS, not macFUSE.
+* Recent versions of macOS do not support loading third-party kernel extensions when booting from external volumes. There is no known workaround. This is a limitation of macOS, not macFUSE.
 
-* If the above procedure does not work for you and you are are asked to allow loading the macFUSE kernel extension again even so you just did, you are most likely running into a macOS bug. Some users recommend disabling System Integrity Protection to get the kernel extension to load on affected Macs. While this seems to work reliably, it is not recommended. Disabling System Integrity protection bypasses the macOS bug, but it also reduces the security of your Mac greatly.
+* There are documented cases where third-party kernel extensions, that are not compatible with the currently running version of macOS, resulted in macOS refusing to load compatible third-party kernel extensions, including macFUSE. Prominent examples are (non a conclusive list)
+   * Legacy BlackBerry kernel extension (`/System/Library/Extensions/com.rim.driver.BlackBerryUSBDriverInt.kext`)
+   * Legacy versions of OpenZFS (`Library/Extensions/spl.kext`).
 
 * If you are not seeing the "Allow" button after following the above steps, trying to load the macFUSE kernel extension manually might help. Run the following command in Terminal:
 
@@ -151,7 +153,9 @@ Enabling support for third party kernel extensions is only needed when using mac
   sudo /usr/bin/kmutil load -p /Library/Filesystems/macfuse.fs/Contents/Extensions/14/macfuse.kext
   ```
 
-  Replace the "14" in the above command with the major version number of the current macOS release you are running. You will need to enter your login password, when prompted, for this to work (and your user account needs administrative permissions).  
+  Replace the "14" in the above command with the major version number of the current macOS release you are running. You will need to enter your login password, when prompted, for this to work. Please note, your user account needs administrative permissions.  
+
+* If the above procedure does not work for you and you are are asked to allow loading the macFUSE kernel extension again even so you just did, you are most likely running into a macOS bug. Some users recommend disabling System Integrity Protection to get the kernel extension to load on affected Macs. While this seems to work reliably, it is not recommended. Disabling System Integrity protection bypasses the macOS bug, but it also reduces the security of your Mac greatly.
 
 * Report the issue to Apple. You can use Apple's Feedback Assistent app to do so. Use Spotlight to open it or navigate to `/System/Library/CoreServices/Applications` in Finder.
 
