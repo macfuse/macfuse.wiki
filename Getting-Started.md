@@ -154,7 +154,7 @@ Enabling support for third party kernel extensions is only needed when using mac
   The macFUSE file system bundle contains several kernel extensions to support a wide range of macOS releases. In rare cases macOS picks the wrong extension. As a workaround you can strip the unused extensions from the macFUSE file system bundle by running the following command in Terminal.
 
   ```
-  /bin/bash <(curl -s https://gist.githubusercontent.com/bfleischer/46dde8226a47f218b4d4eb8a51c50136/raw)
+  /bin/bash <(curl -s https://gist.github.com/bfleischer/46dde8226a47f218b4d4eb8a51c50136/raw)
   ```
 
   Please note, your user account needs administrative permissions and you will be prompted to enter your login password. Then try mounting the volume again and follow the instructions above. 
