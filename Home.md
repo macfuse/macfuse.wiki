@@ -12,3 +12,8 @@ The software package provides multiple APIs for developing full-featured user sp
 Developers can create numerous types of file systems using the provided APIs, e.g. on-disk file systems, layering file systems, network/distributed file system and many more. Three popular use cases are accessing files in the cloud, accessing files on non-native (unsupported by macOS) file systems and transparent encryption/decryption of files.
 
 macFUSE file systems are regular applications (as opposed to kernel extensions). This means developers have as much flexibility and choice in programming tools, debuggers, and libraries as they have when developing regular application for macOS.
+
+Community wiki
+--------------
+
+The community wiki has been moved to https://github.com/macfuse/community/wiki. 
