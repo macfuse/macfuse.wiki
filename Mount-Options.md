@@ -104,9 +104,15 @@ You can use this option to specify the file system's _type_ name. `NAME` can be 
 
 ### iosize
 
-`iosize=N`, where `N` is the I/O size in bytes.
+`iosize=N`, where `N` is the default I/O block size for the mounted volume in bytes.
 
-You can use this option to specify the I/O size macFUSE should use while accessing the hypothetical storage device corresponding to a macFUSE volume. The minimum possible I/O size is 16,384 bytes on Apple Silicon and 4,096 bytes on Intel hardware, whereas the largest is 32 MiB. The size must also be a power of 2.
+You can use this option to specify the I/O block size that should be used when accessing the hypothetical storage device backing a FUSE volume. The minimum I/O block size is 16,384 bytes on Apple Silicon and 4,096 bytes on Intel hardware, whereas the largest is 32 MiB (33,554,432 bytes). The default is 64 KiB (65,536 bytes). The I/O block size must be a power of 2.
+
+Optimal I/O block size:
+
+* In case the hypothetical storage device link is slow (e.g. a slow network connection), it is recommended to use a small I/O block size. This ensures that the FUSE volume stays responsive when accessing large files.   
+
+* In case the hypothetical storage device link is fast (e.g. a local file systems or a fast network connection), opting for a big I/O block size results in less overhead when accessing files on the volume and can result in a significantly higher performance.
 
 ### jail_symlinks
 
