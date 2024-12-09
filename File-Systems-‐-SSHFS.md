@@ -4,6 +4,13 @@ SSHFS allows you to mount a remote file system using SFTP. Most SSH servers supp
 
 An installer package for SSHFS can be downloaded from https://macfuse.io or the releases section of the official SSHFS repository at https://github.com/libfuse/sshfs.
 
+#### Releases
+
+* SSHFS 2.10 (3ea4c59) (macOS 10.9+, Apple Silicon and Intel)<br>
+  Sources: https://github.com/libfuse/sshfs/tree/3ea4c59<br>
+  Download: https://github.com/libfuse/sshfs/releases/download/sshfs-2.10/sshfs-2.10-3ea4c59.pkg<br>
+  SHA-256: 4e125e88beaa35fdefd631498146319999f4ee802acfc8fce00cad967a7a17bb
+
 ## Uninstallation
 
 SSHFS does not come with an uninstaller. In order to remove SSHFS, run the following commands in Terminal:
