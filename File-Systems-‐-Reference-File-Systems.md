@@ -1,1 +1,1 @@
-See [LoopbackFS-C](https://github.com/macfuse/demo/tree/master/LoopbackFS-C) in [demo](https://github.com/macfuse/demo) repository.
+The LoopbackFS reference file systems can be found in the [macfuse/demo](https://github.com/macfuse/demo) repository. LoopbackFS provides a virtual volume that mirrors a local directory.
