@@ -2,23 +2,29 @@ SSHFS allows you to mount a remote file system using SFTP. Most SSH servers supp
 
 ## Installation
 
-An installer package for SSHFS can be downloaded from https://macfuse.io or the releases section of the official SSHFS repository at https://github.com/libfuse/sshfs.
+An installer package for SSHFS can be downloaded from https://macfuse.io or the releases section of the SSHFS repository at https://github.com/libfuse/sshfs.
 
-#### Releases
+Official SSHFS releases for macFUSE are signed. You can verify the signature of the installer package by clicking on the lock symbol in the top right corner of the installer window. Official releases are signed with certificate "Developer ID Installer: Benjamin Fleischer (3T5GSNBU6W)"
+
+<img width="732" alt="Screenshot 2024-12-09 at 18 00 14" src="https://github.com/user-attachments/assets/c05bb664-bdc9-43a2-ac22-4110dace7b10">
+
+Official SSHFS releases for macFUSE:
 
 * SSHFS 2.10 (3ea4c59) (macOS 10.9+, Apple Silicon and Intel)<br>
   Sources: https://github.com/libfuse/sshfs/tree/3ea4c59<br>
   Download: https://github.com/libfuse/sshfs/releases/download/sshfs-2.10/sshfs-2.10-3ea4c59.pkg<br>
   SHA-256: 4e125e88beaa35fdefd631498146319999f4ee802acfc8fce00cad967a7a17bb
 
+
+
 ## Uninstallation
 
 SSHFS does not come with an uninstaller. In order to remove SSHFS, run the following commands in Terminal:
 
 ```
-% sudo rm /usr/local/bin/sshfs
-% sudo rm /usr/local/share/man/man1/sshfs.1
-% sudo pkgutil --forget io.macfuse.installer.components.sshfs
+sudo rm /usr/local/bin/sshfs
+sudo rm /usr/local/share/man/man1/sshfs.1
+sudo pkgutil --forget io.macfuse.installer.components.sshfs
 ```
 
 ## Frequently Asked Questions
