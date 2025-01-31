@@ -144,12 +144,12 @@ Enabling support for third party kernel extensions is only needed when using mac
 * In case there is no "Allow" button after following the above steps, trying to load the macFUSE kernel extension manually might help. Run the following command in Terminal:
   
   ```
-  /usr/bin/sudo /usr/bin/kmutil load -p /Library/Filesystems/macfuse.fs/Contents/Extensions/14/macfuse.kext
+  /usr/bin/sudo /usr/bin/kmutil load -p /Library/Filesystems/macfuse.fs/Contents/Extensions/15/macfuse.kext
   ```
   
-  Replace the "14" in the above command with the major version number of the current macOS release you are running. You will need to enter your login password, when prompted, for this to work. Please note, your user account needs administrative permissions.  
+  Replace the "15" in the above command with the major version number of the current macOS release you are running. You will need to enter your login password, when prompted, for this to work. Please note, your user account needs administrative permissions.  
   
-* In case you are prompted to allow loading the macFUSE kernel extension again and again even though you clicked the "Allow" button and restarted your Mac when prompted to, you are running into a macOS bug. Starting with version 4.7.1, macFUSE contains a workaround for this issue.
+* In case you are prompted to allow loading the macFUSE kernel extension again and again even though you clicked the "Allow" button and restarted your Mac when prompted to, you are most likely running into a macOS bug.
 
   The macFUSE file system bundle contains several kernel extensions to support a wide range of macOS releases. In rare cases macOS picks the wrong extension. As a workaround you can strip the unused extensions from the macFUSE file system bundle by running the following command in Terminal.
 
@@ -159,7 +159,17 @@ Enabling support for third party kernel extensions is only needed when using mac
 
   Please note, your user account needs administrative permissions and you will be prompted to enter your login password. Then try mounting the volume again and follow the instructions above. 
 
+* In case you are unable to access the "Startup Security Utility" in recovery mode, try the following steps:
+
+  * Shut down your Mac
+  * Press and hold the power button to access startup settings
+  * Select on "Options" to start in recovery mode
+  * Click on the Apple logo in the menu bar and select "Startup Disk". Then select the volume containing macOS and restart your Mac.
+  * Start in recovery mode again. You should now be able to access "Startup Security Utility".
+
 * Recent versions of macOS do not support loading third-party kernel extensions when booting from external volumes. There is no known workaround. This is a limitation of macOS, not macFUSE.
+
+* Recent versions of macOS do not support loading third-party kernel extensions when being running in a virtual machine. There is no known workaround. This is a limitation of macOS, not macFUSE.
 
 * There are documented cases where third-party kernel extensions, that are not compatible with the currently running version of macOS, result in macOS refusing to load compatible third-party kernel extensions, including macFUSE. Prominent examples are (not conclusive):
    * Legacy BlackBerry USB Driver (`/System/Library/Extensions/com.rim.driver.BlackBerryUSBDriverInt.kext`)
