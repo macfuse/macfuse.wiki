@@ -13,6 +13,6 @@ Many characters are known as composites, or precomposed characters. In the Norma
 
 Like APFS, macFUSE supports file names that require no more than 255 bytes in the C form.
 
-However, Finder expects file names to be in the (usually longer) D form. This means when passing file names from your file system implementation to macFUSE, make sure to use the D form. Using the C form can result in unexpected behavior, e.g. file names not being displayed in Finder under certain conditions.
+However, Finder expects file names to be in the (usually longer) D form. This means when passing file names from your file system implementation to macFUSE, make sure to use the D form. Using the C form can result in unexpected behavior, e.g. file names not being displayed in Finder under certain conditions. See [Technical Q&A QA1173](https://developer.apple.com/library/archive/qa/qa1173/_index.html).
 
 macFUSE supports returning file names of up to 1024 bytes from the `readdir` callback. This ensures that you can return the longer D form of non-latin file names, as required by Finder. However, the C form of all file names still needs to fit in 255 bytes.
