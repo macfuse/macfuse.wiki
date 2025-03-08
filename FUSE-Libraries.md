@@ -1,0 +1,1 @@
+macFUSE ships with patched versions of libfuse 2 and libfuse 3.
