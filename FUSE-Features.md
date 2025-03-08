@@ -1,4 +1,4 @@
-macFUSE support ABI versions 7.8 to 7.19. However, not all FUSE operations or notifications are supported by macFUSE.
+macFUSE support FUSE ABI versions 7.8 to 7.19. However, not all FUSE operations and notifications are supported by macFUSE.
 
 ## Operations
 
@@ -44,8 +44,8 @@ macFUSE support ABI versions 7.8 to 7.19. However, not all FUSE operations or no
 #### macOS-specific Operations
 
 * `FUSE_SETVOLNAME`
-* `FUSE_GETXTIMES`
-* `FUSE_EXCHANGE`
+* `FUSE_GETXTIMES` (deprecated)
+* `FUSE_EXCHANGE` (deprecated)
 
 ### Unsupported operations
 
