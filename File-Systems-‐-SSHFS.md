@@ -10,12 +10,15 @@ Official SSHFS releases for macFUSE are signed. You can verify the signature of 
 
 Official SSHFS releases for macFUSE:
 
+* SSHFS 3.7.3 (ccb6821) (macOS 10.9+, Apple Silicon and Intel)<br>
+  Sources: https://github.com/libfuse/sshfs/tree/ccb6821<br>
+  Download: https://github.com/libfuse/sshfs/releases/download/sshfs-3.7.3/sshfs-3.7.3-ccb6821.pkg<br>
+  SHA-256: 4ea567bc7b0435caa1d69a6621b4fdf1af67e847ef9203552131ad35b714d8cb
+
 * SSHFS 2.10 (3ea4c59) (macOS 10.9+, Apple Silicon and Intel)<br>
   Sources: https://github.com/libfuse/sshfs/tree/3ea4c59<br>
   Download: https://github.com/libfuse/sshfs/releases/download/sshfs-2.10/sshfs-2.10-3ea4c59.pkg<br>
   SHA-256: 4e125e88beaa35fdefd631498146319999f4ee802acfc8fce00cad967a7a17bb
-
-
 
 ## Uninstallation
 
