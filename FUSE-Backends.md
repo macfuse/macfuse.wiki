@@ -11,3 +11,8 @@ The development of the macFUSE kernel extension started more than a decade ago. 
 ## FSKit API
 
 FSKit is a user-space API and has been introduced in macOS 15.4. FSKit is a modern successor to the VFS API.
+
+### Limitations
+
+* For now only libfuse 2 is supported. libfuse 3 support is coming soon.
+* The mount point needs to exist prior to mounting the virtual volume.
