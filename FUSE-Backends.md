@@ -1,6 +1,6 @@
 macFUSE 5.0 supports multiple APIs for mounting file systems.
 
-By default, macFUSE uses the VFS API to mount file systems. When specifying the mount-time option `-obackend=fskit`, macFUSE will use FSKit to mount the file system. 
+By default, macFUSE uses the VFS API to mount file systems. When specifying the mount-time option `-o backend=fskit`, macFUSE will use FSKit to mount the file system. 
 
 ## VFS API
 
