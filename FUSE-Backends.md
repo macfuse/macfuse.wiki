@@ -18,3 +18,7 @@ FSKit is a user-space API and has been introduced in macOS 15.4. FSKit is a mode
 * The mount point needs to exist prior to mounting the virtual volume.
 * The volname option is not supported, yet.
 * Files are always opened in read/write mode.
+* The FUSE notification API is not available at this point
+* Context information (fuse_context_t) is not available due to the information not being provided by FSKit
+* Unmounting FSKit volumes using Finder does not work. This might be a FSKit bug. Unmouting using `unmount` in Terminal works fine, though.
+* Most mount options previously handled by the kernel are not yet implemented.
