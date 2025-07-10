@@ -4,7 +4,7 @@ Since May 2019 (version 3.9) some components of the macFUSE software are no long
 
 The source code of the last full open source release (version 3.8.3), can be found in the [archive/osxfuse-3](https://github.com/macfuse/macfuse/tree/archive/osxfuse-3) branch of the [macfuse repository](https://github.com/macfuse/macfuse).
 
-Bundling or integrating macFUSE with commercial software requires a paid-for license. Please refer to the [macFUSE license](https://raw.githubusercontent.com/macfuse/macfuse/release/LICENSE.txt) and contact [Benjamin Fleischer](mailto:fleiben@gmail.com) regarding commercial licensing options.
+Bundling or integrating macFUSE with commercial software requires a paid-for license. Please refer to the [macFUSE license](https://raw.githubusercontent.com/macfuse/macfuse/release/macfuse/LICENSE.txt) and contact [Benjamin Fleischer](mailto:fleiben@gmail.com) regarding commercial licensing options.
 
 ## Why is macFUSE no longer open source?
 
