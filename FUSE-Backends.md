@@ -14,16 +14,9 @@ FSKit is a user-space API and has been introduced in macOS 15.4. FSKit is a mode
 
 ### Limitations
 
-* For now only libfuse 2 is supported. libfuse 3 support is coming soon.
 * Using mount points outside of /Volumes is not supported by FSKit.
-* The volname option is not supported, yet.
 * Files are always opened in read/write mode.
-* The FUSE notification API is not available at this point.
+* The FUSE notification API is not supported, yet.
 * Context information (`fuse_context_t`) is not available due to the information not being provided by FSKit.
-* Most mount options previously handled by the kernel are not yet implemented.
+* Most mount options previously handled by the kernel are not implemented, yet.
 * I/O performance of FSKit volumes is not on par with volumes using the kernel extension backend. 
-
-### Limitations addressed in the upcoming macFUSE 5.1 release
-
-* For now only libfuse 2 is supported. libfuse 3 support is coming soon.
-* Unmounting FSKit volumes using Finder does not work. This might be a FSKit bug. Unmouting using `unmount` in Terminal works fine, though.
