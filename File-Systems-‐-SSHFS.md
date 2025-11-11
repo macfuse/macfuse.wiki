@@ -13,7 +13,7 @@ Official SSHFS releases for macFUSE:
 * SSHFS 3.7.5 (macOS 10.9+, Apple Silicon and Intel, macFUSE 4.10+)<br>
   Sources: https://github.com/libfuse/sshfs/tree/sshfs-3.7.5<br>
   Download: https://github.com/libfuse/sshfs/releases/download/sshfs-3.7.5/sshfs-3.7.5.pkg<br>
-  SHA-256: ad07699b48fc0238004c0af0b65392108423a00bbd25b39d3cb481aaaeb94584
+  SHA-256: 611713612179cf7ccd2995051165da7d19e0ca199ae70d9680c3d3551f456d46
 
 * SSHFS 3.7.3 (ccb6821) (macOS 10.9+, Apple Silicon and Intel, macFUSE 4.10+)<br>
   Sources: https://github.com/libfuse/sshfs/tree/ccb6821<br>
