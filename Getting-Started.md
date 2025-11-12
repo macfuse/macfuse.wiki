@@ -151,7 +151,7 @@ Enabling support for third party kernel extensions is only needed when using mac
 
 </details>
 
-### Troubleshooting Guide
+## Troubleshooting Guide
 
 * Make sure to install all available updates for your macOS release and use the latest version of macFUSE.
 
