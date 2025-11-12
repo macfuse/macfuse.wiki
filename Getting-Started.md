@@ -17,13 +17,27 @@ Download the latest version of macFUSE from https://macfuse.io or https://github
 
 Please note: Although it is possible to install macFUSE using a package manager it is recommended to download the latest release from the macFUSE website instead. The macFUSE packages available through package managers are not managed by the macFUSE developers.  
 
-During the installation/update process you will be prompted to allow loading the macFUSE kernel extension. macFUSE enables developers to create file systems without having to write a single line of kernel code. The macFUSE kernel extension bridges the gap between user space file systems and the macOS kernel.   
+macFUSE provides two backends for mounting volumes:
 
-### Enabling support for third party kernel extensions (Apple Silicon Macs)
+* [FSKit Backend](#fskit-backend)
+* [Kernel Backend](#kernel-backend)
+
+For more information, see [FUSE Backends](https://github.com/macfuse/macfuse/wiki/FUSE-Backends).
+
+### FSKit Backend
+
+This new backend runs entirely in user space and is based on the new `FSKit` API (available in macOS 15.4 and later).
+It does not require a kernel extension or any security configuration changes in Recovery Mode.
+
+### Kernel Backend
+
+This backend relies on a kernel extension to bridges the gap between user space file systems and the macOS kernel. It offers the best performance and full feature support but requires enabling support for third-party kernel extensions in Recovery Mode.
+
+#### Enabling support for third party kernel extensions (Apple Silicon Macs)
 
 Enabling support for third party kernel extensions is only needed when using macFUSE for the first time on an Apple Silicon Mac. In case you already enabled support for third party kernel extensions, continue with [Allow the macFUSE kernel extension to load](#allow-the-macfuse-kernel-extension-to-load-apple-silicon-and-intel-macs).
 
-<details open>
+<details>
 <summary>macOS 13 and later</summary>
 
 <br>
@@ -93,9 +107,9 @@ Enabling support for third party kernel extensions is only needed when using mac
 
 </details>
 
-### Allow the macFUSE kernel extension to load (Apple Silicon and Intel Macs)
+#### Allow the macFUSE kernel extension to load (Apple Silicon and Intel Macs)
 
-<details open>
+<details>
 <summary>macOS 13 and later</summary>
 
 <br>
