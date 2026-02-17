@@ -56,6 +56,8 @@ Enabling support for third party kernel extensions is only needed when using mac
 >
 > Click on "Shut Down". After your Mac has shut down, press and hold the Touch ID or power button of your Mac to start the Recovery environment and launch Startup Security Utility.
 >
+> In case Startup Security Utility is not launched automatically, please see the [Troubleshooting Guide](#troubleshooting-guide) below.
+>
 > <br>
 > <img width="661" src="https://user-images.githubusercontent.com/716336/232919624-d90f2b4c-0be8-4f11-8488-bea023392068.png">
 > <br>
@@ -90,6 +92,8 @@ Enabling support for third party kernel extensions is only needed when using mac
 > <img width="780" src="https://user-images.githubusercontent.com/716336/186743269-829a2bc4-f52d-45d0-8534-f3be49f881a8.png">
 >
 > Click on "Shut Down". After your Mac has shut down, press and hold the Touch ID or power button of your Mac to start the Recovery environment and launch Startup Security Utility.
+>
+> In case Startup Security Utility is not launched automatically, please see the [Troubleshooting Guide](#troubleshooting-guide) below.
 >
 > <br>
 > <img width="729" src="https://user-images.githubusercontent.com/716336/186741210-32add05b-efd9-4633-a913-7639a77efb9e.png">
