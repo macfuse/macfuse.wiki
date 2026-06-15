@@ -12,6 +12,8 @@ The messages passed between the kernel and user space are defined in [fuse_kerne
 
 See [[FUSE Features]] for a list of all supported FUSE ABI messages supported by macFUSE.
 
+See [[Getting Started (Developer) ‐ MFMount.framework]] for MFMount.framework
+
 ## libfuse.dylib
 
 libfuse.dylib provides a low-level and a high-level API for developing file systems. 
