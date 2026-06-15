@@ -1,3 +1,5 @@
+## What is `MFMount.framework`?
+
 `MFMount.framework` is the C interface for mounting macFUSE volumes and
 exchanging FUSE messages with the macOS FUSE backend.
 
