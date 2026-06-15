@@ -72,7 +72,7 @@ them with `MFRelease()` when you are done. Use `MFRetain()` when an object must
 outlive the current scope, for example when a request is processed
 asynchronously.
 
-## The Porting Model
+## Event Loop
 
 Most existing FUSE libraries have a platform layer that looks like this:
 
