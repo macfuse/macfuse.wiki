@@ -71,3 +71,43 @@ Functions whose names contain `Create` or `Copy` return owned objects. Release
 them with `MFRelease()` when you are done. Use `MFRetain()` when an object must
 outlive the current scope, for example when a request is processed
 asynchronously.
+
+## The Porting Model
+
+Most existing FUSE libraries have a platform layer that looks like this:
+
+```text
+mount volume
+
+while true {
+    receive request bytes
+    dispatch request
+    send reply bytes
+}
+```
+
+With `MFMount`, the shape stays the same:
+
+```text
+channel = MFChannelCreate()
+MFMount(channel, ...)
+
+while true {
+    message = MFChannelCopyNextMessage(channel)
+    MFMessageGetBodyBuffers(...)
+
+    dispatch request
+
+    MFChannelSendMessage(channel, ...)
+    MFRelease(message)
+}
+
+MFRelease(channel)
+```
+
+The important difference is that requests are no longer delivered as an
+unstructured byte stream. They are delivered as message objects. A message owns
+the request buffers and, when available, an optional reply buffer.
+
+Your request object should therefore keep the `MFMessageRef` alive until the
+request has been fully handled and no borrowed buffers are still in use.
