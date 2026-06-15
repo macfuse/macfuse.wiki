@@ -158,9 +158,6 @@ recovery:
 | `MFMountResultFileSystemExtensionRequiresApproval` | The user needs to approve or enable the file system extension in System Settings. |
 | `MFMountResultUnexpectedFailure` | An unexpected failure occurred. |
 
-For all result codes except `MFMountResultUnexpectedFailure`, `errno` is not
-meaningful.
-
 ## Receiving Messages
 
 Use `MFChannelCopyNextMessage()` to receive the next complete FUSE request:
