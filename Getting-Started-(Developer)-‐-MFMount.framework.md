@@ -61,7 +61,7 @@ mount service interfaces are private implementation details and can change.
 
 MFMount uses opaque references:
 
-| Type | Meaning |
+| Type | Description |
 | --- | --- |
 | `MFChannelRef` | A message-oriented communication endpoint associated with a mount. |
 | `MFMessageRef` | A message received from a channel. |
@@ -111,3 +111,104 @@ the request buffers and, when available, an optional reply buffer.
 
 Your request object should therefore keep the `MFMessageRef` alive until the
 request has been fully handled and no borrowed buffers are still in use.
+
+## Mounting a volume
+
+Use `MFChannelCreate()` to create a channel, then call `MFMount()` to mount the
+volume and associate the channel with that mount.
+
+```c
+MFChannelRef channel = MFChannelCreate();
+if (channel == NULL) {
+    return -1;
+}
+
+MFMountResult result = MFMount(channel, mountpoint, options, quiet);
+if (result != MFMountResultSuccess) {
+    MFRelease(channel);
+    return -1;
+}
+```
+
+`mountpoint` is the path at which the volume should be mounted.
+
+`options` is a comma-separated FUSE mount option string. Pass an empty string
+when no options are required. Do not pass `NULL`.
+
+```c
+const char *options = "allow_others,volname=HelloWorld";
+```
+
+`quiet` controls whether macFUSE may show user-facing dialogs for setup and
+recovery:
+
+- Pass `false` for user-facing apps that should guide the user through helper
+  installation, extension approval, or troubleshooting.
+- Pass `true` for command-line tools, tests, and libraries that want failures
+  reported only through the return value.
+
+`MFMount()` returns an `MFMountResult`:
+
+| Result | Description |
+| --- | --- |
+| `MFMountResultSuccess` | The volume was mounted successfully. |
+| `MFMountResultUnsupporteOSVersion` | The running macOS version is not supported by this version of macFUSE. |
+| `MFMountResultHelperToolsInstallationFailed` | Required macFUSE helper tools could not be installed. |
+| `MFMountResultFileSystemExtensionNotFound` | The file system extension could not be found or registered. |
+| `MFMountResultFileSystemExtensionRequiresApproval` | The user needs to approve or enable the file system extension in System Settings. |
+| `MFMountResultUnexpectedFailure` | An unexpected failure occurred. |
+
+For all result codes except `MFMountResultUnexpectedFailure`, `errno` is not
+meaningful.
+
+## Receiving Messages
+
+Use `MFChannelCopyNextMessage()` to receive the next complete FUSE request:
+
+```c
+MFMessageRef message = MFChannelCopyNextMessage(channel);
+if (message == NULL) {
+    if (errno == EAGAIN) {
+        return 0;
+    }
+    return -1;
+}
+
+/* Inspect and dispatch message. */
+
+MFRelease(message);
+```
+
+In blocking mode, the call waits until a message is available, the receive is
+interrupted, or the channel is closed. In non-blocking mode, it returns `NULL`
+and sets `errno` to `EAGAIN` when no complete message is ready.
+
+Use channel flags to control non-blocking receive behavior:
+
+```c
+MFChannelFlags flags = MFChannelFlagNone;
+if (!MFChannelGetFlags(channel, &flags)) {
+    return -1;
+}
+
+flags |= MFChannelFlagNonBlocking;
+if (!MFChannelSetFlags(channel, flags)) {
+    return -1;
+}
+```
+
+To wait without relying on a file descriptor, use
+`MFChannelWaitForNextMessage()`:
+
+```c
+int32_t ready = MFChannelWaitForNextMessage(channel, timeout);
+if (ready > 0) {
+    MFMessageRef message = MFChannelCopyNextMessage(channel);
+    /* ... */
+}
+```
+
+The timeout is in milliseconds. Pass `0` to poll and a negative value to wait
+indefinitely. A positive return value means a message was available when the
+wait completed; another thread can still consume it before this thread calls
+`MFChannelCopyNextMessage()`.
