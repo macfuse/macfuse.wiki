@@ -57,7 +57,7 @@ header, typically `fuse_kernel.h`.
 Use only the exported functions in `MFMount.h`. The underlying XPC protocol and
 mount service interfaces are private implementation details and can change.
 
-## Core Types
+## Types
 
 MFMount uses opaque references:
 
@@ -112,7 +112,7 @@ the request buffers and, when available, an optional reply buffer.
 Your request object should therefore keep the `MFMessageRef` alive until the
 request has been fully handled and no borrowed buffers are still in use.
 
-## Mounting a volume
+## Mounting Volumes
 
 Use `MFChannelCreate()` to create a channel, then call `MFMount()` to mount the
 volume and associate the channel with that mount.
