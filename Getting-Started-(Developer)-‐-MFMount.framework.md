@@ -209,3 +209,188 @@ The timeout is in milliseconds. Pass `0` to poll and a negative value to wait
 indefinitely. A positive return value means a message was available when the
 wait completed; another thread can still consume it before this thread calls
 `MFChannelCopyNextMessage()`.
+
+## Reading Message Body
+
+A received `MFMessageRef` contains a serialized FUSE request body. The body
+starts with `struct fuse_in_header`.
+
+```c
+ssize_t body_size = MFMessageGetBodySize(message);
+if (body_size < 0) {
+    return -1;
+}
+
+const struct iovec *body_buffers = NULL;
+ssize_t body_count = MFMessageGetBodyBuffers(message, &body_buffers);
+if (body_count < 0) {
+    return -1;
+}
+```
+
+The complete message body is the concatenation of the returned `iovec` entries
+in array order.
+
+The returned array and the memory referenced by each entry are borrowed from
+`message`. They remain valid only while the message remains retained. Do not
+free or modify the array.
+
+## Sending Replies
+
+Use `MFChannelSendMessage()` to send one complete serialized FUSE reply body.
+The first bytes should be `struct fuse_out_header`, followed by any
+operation-specific payload.
+
+```c
+static int send_empty_reply(MFChannelRef channel, uint64_t unique)
+{
+    struct fuse_out_header out = {
+        .len = sizeof(out),
+        .error = 0,
+        .unique = unique,
+    };
+
+    const struct iovec reply[] = {
+        { .iov_base = &out, .iov_len = sizeof(out) },
+    };
+
+    ssize_t sent = MFChannelSendMessage(channel, reply, 1);
+    return sent < 0 ? -1 : 0;
+}
+```
+
+The channel does not retain the `iovec` array or the memory referenced by it.
+Those buffers need to remain valid only for the duration of the call.
+
+## Reply Buffers
+
+Some requests can carry a reply buffer. A reply buffer is transport-provided
+storage for reply payload bytes. It is useful for read-like operations where
+copying large payloads into a channel reply would be inefficient.
+
+Ask for the optional reply buffer with `MFMessageGetReplyBuffer()`:
+
+```c
+void *reply_buffer = NULL;
+ssize_t reply_capacity = MFMessageGetReplyBuffer(message, &reply_buffer);
+
+if (reply_capacity < 0) {
+    return -1;
+}
+
+if (reply_capacity == 0) {
+    /* No reply buffer is attached. Send a normal in-channel reply. */
+}
+```
+
+The returned pointer is borrowed from `message`. It remains valid only while
+the message remains retained. Do not free or unmap it.
+
+A reply buffer is not part of the request body:
+
+- It is not included in `MFMessageGetBodySize()`.
+- It is not returned by `MFMessageGetBodyBuffers()`.
+- It does not change `struct fuse_in_header.len`.
+- It is not the same thing as a second body buffer for `FUSE_WRITE`.
+
+### Sending a Reply-Buffer Reply
+
+When you use a reply buffer, the payload bytes are written to the borrowed
+buffer and are not sent in the channel reply body.
+
+The channel reply body contains:
+
+1. `struct fuse_out_header`
+2. `struct fuse_reply_buf_out`
+
+The Darwin extension structure is:
+
+```c
+struct fuse_reply_buf_out {
+    uint32_t size;
+    uint32_t padding;
+};
+```
+
+`size` is the number of valid payload bytes written at the beginning of the
+reply buffer. `padding` must be zero.
+
+```c
+static int send_error_reply(MFChannelRef channel, uint64_t unique, int error)
+{
+    struct fuse_out_header out = {
+        .len = sizeof(out),
+        .error = -error,
+        .unique = unique,
+    };
+
+    const struct iovec reply[] = {
+        { .iov_base = &out, .iov_len = sizeof(out) },
+    };
+
+    ssize_t sent = MFChannelSendMessage(channel, reply, 1);
+    return sent < 0 ? -1 : 0;
+}
+
+static int send_read_reply(MFChannelRef channel,
+                           MFMessageRef message,
+                           uint64_t unique,
+                           const void *data,
+                           size_t data_size)
+{
+    void *reply_buffer = NULL;
+    ssize_t reply_capacity = MFMessageGetReplyBuffer(message, &reply_buffer);
+    if (reply_capacity < 0) {
+        return -1;
+    }
+
+    if (reply_capacity > 0) {
+        if (data_size > (size_t)reply_capacity) {
+            return send_error_reply(channel, unique, EIO);
+        }
+
+        /*
+         * The payload data should be written directly to the reply buffer
+         * instead of allocating a new buffer and copying its contents to the
+         * reply buffer later. This prevents unnecessary memory copying.
+         */
+        memcpy(reply_buffer, data, data_size);
+
+        struct fuse_out_header out = {
+            .len = sizeof(struct fuse_out_header) +
+                   sizeof(struct fuse_reply_buf_out),
+            .error = 0,
+            .unique = unique,
+        };
+
+        struct fuse_reply_buf_out rbout = {
+            .size = (uint32_t)data_size,
+            .padding = 0,
+        };
+
+        const struct iovec reply[] = {
+            { .iov_base = &out, .iov_len = sizeof(out) },
+            { .iov_base = &rbout, .iov_len = sizeof(rbout) },
+        };
+
+        ssize_t sent = MFChannelSendMessage(channel, reply, 2);
+        return sent < 0 ? -1 : 0;
+    }
+
+    struct fuse_out_header out = {
+        .len = sizeof(struct fuse_out_header) + data_size,
+        .error = 0,
+        .unique = unique,
+    };
+
+    const struct iovec reply[] = {
+        { .iov_base = &out, .iov_len = sizeof(out) },
+        { .iov_base = (void *)data, .iov_len = data_size },
+    };
+
+    ssize_t sent = MFChannelSendMessage(channel, reply, 2);
+    return sent < 0 ? -1 : 0;
+}
+```
+
+If the payload does not fit in the reply buffer, fail the request.
