@@ -17,6 +17,5 @@ FSKit is a user-space API and has been introduced in macOS 15.4. FSKit is a mode
 * Using mount points outside of /Volumes is not supported by FSKit.
 * Files are always opened in read/write mode.
 * The FUSE notification API is not supported, yet.
-* Context information (`fuse_context_t`) is not available due to the information not being provided by FSKit.
 * Most mount options previously handled by the kernel are not implemented, yet.
 * I/O performance of FSKit volumes is not on par with volumes using the kernel extension backend. 
