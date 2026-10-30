@@ -1,10 +1,16 @@
 ## Removed `FSKit` file system extensions are still listed in System Settings
 
-System Settings may continue to list `FSKit` file system extensions after their containing application has been deleted. The extensions do not appear when querying the installed `FSKit` modules:
+System Settings may continue to list `FSKit` file system extensions after their containing application has been deleted.
+
+### Diagnosis
+
+Compare the extensions listed in System Settings with the installed `FSKit` modules:
 
 ```sh
 pluginkit -m -A -D -v -p com.apple.fskit.fsmodule
 ```
+
+If a removed extension is absent from the command's output but still appears in System Settings, the entry is likely stale.
 
 This happens because `FSKit` obtains extension identities from the per-user LaunchServices registration database. Stale LaunchServices records can survive after an extension is removed. `fskit_agent` uses those records to regenerate:
 
@@ -31,5 +37,7 @@ Do not run `lsregister` with `sudo`. LaunchServices registration and `FSKit` ext
 This operation does not uninstall applications or delete documents. It resets LaunchServices' cached catalogue of applications, extensions, document types, URL schemes, and handlers. While that catalogue is rebuilt, application associations and **Open With** lists may temporarily be incomplete.
 
 ## Still having trouble?
+
+If you are developing a file system, see [[Troubleshooting (Developer)]] for developer-specific issues.
 
 If none of the troubleshooting steps resolve the problem, [open an issue in the macFUSE issue tracker](https://github.com/macfuse/macfuse/issues).
