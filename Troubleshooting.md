@@ -36,6 +36,50 @@ Do not run `lsregister` with `sudo`. LaunchServices registration and `FSKit` ext
 
 This operation does not uninstall applications or delete documents. It resets LaunchServices' cached catalogue of applications, extensions, document types, URL schemes, and handlers. While that catalogue is rebuilt, application associations and **Open With** lists may temporarily be incomplete.
 
+## `FSKit` file system extensions become unavailable after repeated mounts
+
+Repeated mounts using the `FSKit` backend may eventually fail because macOS can no longer find the macFUSE file system extensions or reports them as disabled. Re-enabling the extensions in System Settings may temporarily restore mounting.
+
+### Diagnosis
+
+Check Console for these messages:
+
+```text
+File system extension not found
+File system extension not enabled
+```
+
+Check whether PlugInKit returns the installed macFUSE extensions:
+
+```sh
+pluginkit -m -A -D -vv -p com.apple.fskit.fsmodule
+```
+
+If the installed macFUSE extensions are absent, inspect their LaunchServices records:
+
+```sh
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -dump
+```
+
+Locate the records for the macFUSE appexes under `/Library/Filesystems/macfuse.fs/Contents/Resources/macfuse.app/Contents/Extensions/`. If they lack a `parent:` entry linking them to `macfuse.app`, LaunchServices has not associated them with their containing app.
+
+This can cause PlugInKit to reject the extensions and macFUSE to register them again on every mount. Repeated registration can leave an extension unavailable or requiring approval.
+
+### Resolution
+
+macFUSE 5.6.0 adds automatic registration of `macfuse.app` with LaunchServices during installation. On earlier releases, register the app manually by running this command once in the affected user's Terminal session:
+
+```sh
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f \
+    /Library/Filesystems/macfuse.fs/Contents/Resources/macfuse.app
+```
+
+Do not run the command with `sudo`. Registration needs to update the affected user's LaunchServices database.
+
+Retry mounting the volume. The first mount may register the extensions once more to establish their parent relationships. If an extension requires approval, enable it under **System Settings > General > Login Items & Extensions > File System Extensions** and retry.
+
+Repeat the PlugInKit and LaunchServices checks after mounting. The macFUSE extension records should now have a `parent:` entry, and PlugInKit should return their installed paths with `macfuse.app` as the `Parent Bundle`. On subsequent mounts, the installer should report `already registered` and the extension UUIDs should remain unchanged.
+
 ## Still having trouble?
 
 If you are developing a file system, see [[Troubleshooting (Developer)]] for developer-specific issues.
